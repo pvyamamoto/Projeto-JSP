@@ -75,7 +75,7 @@ void iniciarInstancias(const char *filePath, int *numJobs, int *numMachines, Job
 
     FILE *file = fopen(filePath, "r");
 
-    if (file == NULL) {
+    if(file == NULL) {
 
         perror("Erro ao abrir as instancias de teste\n");
         
@@ -84,7 +84,7 @@ void iniciarInstancias(const char *filePath, int *numJobs, int *numMachines, Job
         return;
     }
 
-    if (fscanf(file, "%d %d", numJobs, numMachines) != 2){
+    if(fscanf(file, "%d %d", numJobs, numMachines) != 2){
         fprintf(stderr, "Erro ao ler o numero de jobs e maquinas do arquivo.\n");
         fclose(file);
         *jobs = NULL;
@@ -116,7 +116,7 @@ void iniciarInstancias(const char *filePath, int *numJobs, int *numMachines, Job
             (*jobs)[i].tasks[j].startTime = -1;
             (*jobs)[i].tasks[j].endTime = -1;
             (*jobs)[i].tasks[j].sequencia = -1;
-            if (fscanf(file, "%d %d", &(*jobs)[i].tasks[j].machine, &(*jobs)[i].tasks[j].duration) != 2) {
+            if(fscanf(file, "%d %d", &(*jobs)[i].tasks[j].machine, &(*jobs)[i].tasks[j].duration) != 2) {
                 fprintf(stderr, "Erro na leitura das tarefas do Job %d\n", i);
                 (*jobs)[i].tasks[j].machine = -1;
                 (*jobs)[i].tasks[j].duration = -1;
@@ -382,8 +382,8 @@ Task* obterPredecessorMaquina(Solution *solution, Task *t){
     
     Machine *maq = &solution->machines[t->machine];
     for (int k = 0; k < maq->numTasks; k++) {
-        if (maq->tasks[k].jobId == t->jobId && maq->tasks[k].operation == t->operation) {
-            if (k > 0) {
+        if(maq->tasks[k].jobId == t->jobId && maq->tasks[k].operation == t->operation) {
+            if(k > 0) {
                 return &maq->tasks[k - 1];
             }
             return NULL;
@@ -468,7 +468,7 @@ Task* caminhoCritico(Solution *solution){
 
 void printCaminhoCritico(Task *caminho, int tamCaminho, int makespan){
     
-    if (caminho == NULL || tamCaminho <= 0) {
+    if(caminho == NULL || tamCaminho <= 0) {
         printf("Caminho critico vazio ou nao encontrado.\n");
         return;
     }
@@ -489,7 +489,7 @@ void printCaminhoCritico(Task *caminho, int tamCaminho, int makespan){
     }
     int dif = makespan - (duracaoTotal + 1);
     printf("Duracao acumulada das tarefas: %d | Makespan: %d\n", duracaoTotal+1, makespan);
-    if (dif == 0) {
+    if(dif == 0) {
         printf("Status: Caminho critico sem folgas (Valido!)\n");
     } else {
         printf("Status: Folga detectada (Diferenca: %d)\n", dif);
@@ -499,7 +499,7 @@ void printCaminhoCritico(Task *caminho, int tamCaminho, int makespan){
 
 void printCaminhoCriticoToFile(FILE *arquivo, Task *caminho, int tamCaminho, int makespan){
     
-    if (caminho == NULL || tamCaminho <= 0) {
+    if(caminho == NULL || tamCaminho <= 0) {
         fprintf(arquivo, "Caminho critico vazio ou nao encontrado.\n");
         return;
     }
@@ -520,7 +520,7 @@ void printCaminhoCriticoToFile(FILE *arquivo, Task *caminho, int tamCaminho, int
     }
     int dif = makespan - (duracaoTotal + 1);
     fprintf(arquivo, "Duracao acumulada das tarefas: %d | Makespan: %d\n", duracaoTotal+1, makespan);
-    if (dif == 0) {
+    if(dif == 0) {
         fprintf(arquivo, "Status: Caminho critico sem folgas (Valido!)\n");
     } else {
         fprintf(arquivo, "Status: Folga detectada (Diferenca: %d)\n", dif);
@@ -884,11 +884,11 @@ void obterAdjacentesOpMaq(Task *caminhoCritico, int tamCaminho, int idxop, Task 
 
 int obterPosicaoNaMaquina(Solution *solution, Task *t) {
     
-    if (solution == NULL || t == NULL) return -1;
+    if(solution == NULL || t == NULL) return -1;
     
     Machine *maq = &solution->machines[t->machine];
     for (int k = 0; k < maq->numTasks; k++) {
-        if (maq->tasks[k].jobId == t->jobId && maq->tasks[k].operation == t->operation) {
+        if(maq->tasks[k].jobId == t->jobId && maq->tasks[k].operation == t->operation) {
             return k;
         }
     }
@@ -929,7 +929,7 @@ int recalcularSolucaoSeletiva(Solution *solution, int maqId, int posA, int posB)
     // o tamanho da fila coexistente nunca excede totalTasks.
     int capacidadeFila = totalTasks + 16;
     ParOp *fila = (ParOp*)malloc(capacidadeFila * sizeof(ParOp));
-    if (fila == NULL) return 0;
+    if(fila == NULL) return 0;
     int inicioFila = 0, fimFila = 0;
     int qtdNaFila = 0;
     
@@ -1146,6 +1146,60 @@ BlocoCritico* obterBlocosN67(Task *caminhoCritico, int tamCaminho, int *numBloco
                 blocos[blocoIdx].tam = tamBloco;
                 blocoIdx++;
             }
+        }
+    }
+
+    if(blocoIdx == 0){
+        free(blocos);
+        blocos = NULL;
+
+        if(numBlocos != NULL){
+            *numBlocos = 0;
+        }
+    }
+
+    if(numBlocos != NULL){
+        *numBlocos = blocoIdx;
+    }
+
+    return blocos;
+}
+
+BlocoCritico* obterBlocosAll(Task *caminhoCritico, int tamCaminho, int *numBlocos){
+
+    int numBlocosT = obterNumTrocasdeMaquina(caminhoCritico, tamCaminho);
+
+    if(numBlocosT == 1){
+        *numBlocos = INT_MAX;
+        return NULL;
+    }
+
+    BlocoCritico *blocos = (BlocoCritico*)malloc(numBlocosT * sizeof(BlocoCritico));
+
+    int blocoIdx = 0;
+    for(int i = 0; i < tamCaminho - 1; i++){
+        if(caminhoCritico[i].machine == caminhoCritico[i + 1].machine){
+            int inicioBloco = i;
+            int maquinaAtual = caminhoCritico[i].machine;
+            while(i < tamCaminho - 1 && caminhoCritico[i].machine == caminhoCritico[i+1].machine){
+                i++;
+            }
+            int fimBloco = i;
+            int tamBloco = fimBloco - inicioBloco + 1;
+
+            if(tamBloco >= 2){
+                blocos[blocoIdx].inicio = inicioBloco;
+                blocos[blocoIdx].fim = fimBloco;
+                blocos[blocoIdx].machine = maquinaAtual;
+                blocos[blocoIdx].tam = tamBloco;
+                blocoIdx++;
+            }
+        }else if(caminhoCritico[i].machine != caminhoCritico[i + 1].machine){
+            blocos[blocoIdx].inicio = i;
+            blocos[blocoIdx].fim = i;
+            blocos[blocoIdx].machine = caminhoCritico[i].machine;
+            blocos[blocoIdx].tam = 1;
+            blocoIdx++;
         }
     }
 
@@ -1856,7 +1910,7 @@ Cromossomo* crossoverLOX(Cromossomo *pai1, Cromossomo *pai2, Job *jobs, int numJ
 // ou 0 se deve ser podado (LB >= melhorMakespan).
 // Premissa: válido quando as tarefas envolvidas são críticas (tail = maxMakespan - endTime).
 int podaLimiteInferiorInsert(Solution *sol, int posSrc, int posDest, int m, int melhorMakespan) {
-    if (posSrc == posDest) return 0;
+    if(posSrc == posDest) return 0;
 
     Machine *maq = &sol->machines[m];
     int makespanAtual = sol->maxMakespan;
@@ -1870,7 +1924,7 @@ int podaLimiteInferiorInsert(Solution *sol, int posSrc, int posDest, int m, int 
 
     int lb = 0;
 
-    if (posSrc < posDest) {
+    if(posSrc < posDest) {
         // Movimento para frente: tSrc vai para depois de tDest
         int k = posDest - posSrc;
         int newEnd[k + 1];
@@ -1890,23 +1944,23 @@ int podaLimiteInferiorInsert(Solution *sol, int posSrc, int posDest, int m, int 
         newEnd[k] = rSrc + tSrc->duration;
 
         int nextTailM = 0;
-        if (posDest + 1 < maq->numTasks) {
+        if(posDest + 1 < maq->numTasks) {
             Task *succM = &maq->tasks[posDest + 1];
             nextTailM = succM->duration + TAIL_CRIT(succM);
         }
 
         int qJS_src = TAIL_JS(tSrc);
         int qSrc = (nextTailM > qJS_src) ? nextTailM : qJS_src;
-        if (newEnd[k] + qSrc > lb) lb = newEnd[k] + qSrc;
-        if (lb >= melhorMakespan) return 0;
+        if(newEnd[k] + qSrc > lb) lb = newEnd[k] + qSrc;
+        if(lb >= melhorMakespan) return 0;
 
         nextTailM = tSrc->duration + qSrc;
         for (int i = k - 1; i >= 0; i--) {
             Task *w = &maq->tasks[posSrc + 1 + i];
             int qJS = TAIL_JS(w);
             int q = (nextTailM > qJS) ? nextTailM : qJS;
-            if (newEnd[i] + q > lb) lb = newEnd[i] + q;
-            if (lb >= melhorMakespan) return 0;
+            if(newEnd[i] + q > lb) lb = newEnd[i] + q;
+            if(lb >= melhorMakespan) return 0;
             nextTailM = w->duration + q;
         }
     } else {
@@ -1930,7 +1984,7 @@ int podaLimiteInferiorInsert(Solution *sol, int posSrc, int posDest, int m, int 
         }
 
         int nextTailM = 0;
-        if (posSrc + 1 < maq->numTasks) {
+        if(posSrc + 1 < maq->numTasks) {
             Task *succM = &maq->tasks[posSrc + 1];
             nextTailM = succM->duration + TAIL_CRIT(succM);
         }
@@ -1939,15 +1993,15 @@ int podaLimiteInferiorInsert(Solution *sol, int posSrc, int posDest, int m, int 
             Task *w = &maq->tasks[posDest + i];
             int qJS = TAIL_JS(w);
             int q = (nextTailM > qJS) ? nextTailM : qJS;
-            if (newEnd[i + 1] + q > lb) lb = newEnd[i + 1] + q;
-            if (lb >= melhorMakespan) return 0;
+            if(newEnd[i + 1] + q > lb) lb = newEnd[i + 1] + q;
+            if(lb >= melhorMakespan) return 0;
             nextTailM = w->duration + q;
         }
 
         int qJS_src = TAIL_JS(tSrc);
         int qSrc = (nextTailM > qJS_src) ? nextTailM : qJS_src;
-        if (newEnd[0] + qSrc > lb) lb = newEnd[0] + qSrc;
-        if (lb >= melhorMakespan) return 0;
+        if(newEnd[0] + qSrc > lb) lb = newEnd[0] + qSrc;
+        if(lb >= melhorMakespan) return 0;
     }
 
     #undef TAIL_CRIT
@@ -2132,28 +2186,67 @@ int clipN6(Solution *solution, BlocoCritico bloco, int posSrc, int posDest, int 
     Task *tSrc = &solution->machines[m].tasks[posSrc];
     Task *tDest = &solution->machines[m].tasks[posDest];
     if(bloco.inicio == 0 && posDest == obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.fim])) return 0;
-    else if(bloco.fim == solution->tamCaminhoCritico - 1 && posDest == obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.inicio])) return 0;
-    else if(posSrc == posDest) return 0;
-    else if(posSrc < posDest && solution->jobs[tDest->jobId].tasks[tDest->operation].endTime > solution->jobs[tSrc->jobId].tasks[tSrc->operation + 1].startTime) return 0;
-    else if(posSrc > posDest && solution->jobs[tDest->jobId].tasks[tDest->operation].startTime < solution->jobs[tSrc->jobId].tasks[tSrc->operation - 1].endTime) return 0;
-    else return 1;
+    if(bloco.fim == solution->tamCaminhoCritico - 1 && posDest == obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.inicio])) return 0;
+    if(posSrc == posDest) return 0;
+    if(posSrc < posDest && solution->jobs[tDest->jobId].tasks[tDest->operation].endTime > solution->jobs[tSrc->jobId].tasks[tSrc->operation + 1].startTime) return 0;
+    if(posSrc > posDest && solution->jobs[tDest->jobId].tasks[tDest->operation].startTime < solution->jobs[tSrc->jobId].tasks[tSrc->operation - 1].endTime) return 0;
+    
+    return 1;
 }
 
 int clipN7(Solution *solution, BlocoCritico bloco, int posSrc, int posDest, int m){
     Task *tSrc = &solution->machines[m].tasks[posSrc];
     Task *tDest = &solution->machines[m].tasks[posDest];
     if(bloco.inicio == 0 && posSrc == obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.fim])) return 0;
-    else if(bloco.fim == solution->tamCaminhoCritico -1 && posSrc == obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.inicio])) return 0;
-    else if(posSrc == posDest) return 0;
-    else if(posSrc < posDest && solution->jobs[tDest->jobId].tasks[tDest->operation].endTime > solution->jobs[tSrc->jobId].tasks[tSrc->operation + 1].startTime) return 0;
-    else if(posSrc > posDest && solution->jobs[tDest->jobId].tasks[tDest->operation].startTime < solution->jobs[tSrc->jobId].tasks[tSrc->operation - 1].endTime) return 0;
-    else return 1;
+    if(bloco.fim == solution->tamCaminhoCritico -1 && posSrc == obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.inicio])) return 0;
+    if(posSrc == posDest) return 0;
+    if(posSrc < posDest && solution->jobs[tDest->jobId].tasks[tDest->operation].endTime > solution->jobs[tSrc->jobId].tasks[tSrc->operation + 1].startTime) return 0;
+    if(posSrc > posDest && solution->jobs[tDest->jobId].tasks[tDest->operation].startTime < solution->jobs[tSrc->jobId].tasks[tSrc->operation - 1].endTime) return 0;
+    
+    return 1;
 }
 
-int clipN8(Solution *solution, BlocoCritico bloco, int posSrc, int posDest, int m){
-    Task *tSrc = &solution->machines[m].tasks[posSrc];
+int clipEN8(Solution *solution, BlocoCritico bloco, int posSrc, int posDest, int m){
+    if(posSrc == posDest) return 0;
+
+    int posU = obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.inicio]);
+    int posV = obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.fim]);
+    if(posU < 0 || posV < 0) return 0;
+
+    if(posDest >= posU && posDest <= posV) return 0;
+
+    Task *tSrc  = &solution->machines[m].tasks[posSrc];
     Task *tDest = &solution->machines[m].tasks[posDest];
-    
+    Task *tU    = &solution->machines[m].tasks[posU];
+    Task *tV    = &solution->machines[m].tasks[posV];
+
+    if(bloco.inicio == 0 && posDest < posU) return 0;
+
+    if(bloco.inicio == 0 && posSrc == 0) return 0;
+
+    if(bloco.fim == solution->tamCaminhoCritico - 1 && posDest > posV) return 0;
+
+    if(bloco.fim == solution->tamCaminhoCritico - 1 && posSrc == solution->tamCaminhoCritico - 1) return 0;
+
+    if(posSrc < posDest){
+        if(tDest->endTime >= tV->endTime) return 0;
+
+        if(tSrc->operation + 1 < solution->jobs[tSrc->jobId].numTasks){
+            int startJS = solution->jobs[tSrc->jobId].tasks[tSrc->operation + 1].startTime;
+            if(tDest->endTime > startJS) return 0;
+        }
+    }else{
+        int endJP = (tSrc->operation > 0)
+            ? solution->jobs[tSrc->jobId].tasks[tSrc->operation - 1].endTime
+            : 0;
+
+        int maxInicio = (tDest->startTime > endJP) ? tDest->startTime : endJP;
+        if(maxInicio + tSrc->duration >= tU->startTime) return 0;
+
+        if(tSrc->operation > 0 && tDest->startTime < endJP) return 0;
+    }
+
+    return 1;
 }
 
 Solution* insert(Solution *solution, int posSrc, int posDest, int m){
@@ -2321,13 +2414,99 @@ Cromossomo *BILS_N7(Cromossomo *ind, int tamGenes){
     return (melhorCr != NULL) ? melhorCr : ind;
 }
 
-Cromossomo* BILS_EN8(Cromossomo *ind, int tamGenes){
+Cromossomo* BILS_EN8(Cromossomo *ind, int tamGenes, float percCand){
     if(ind == NULL || tamGenes <= 0){
         printf("(BILS_EN8) Erro no cromossomo ou no tamanho do genes");
         return NULL;
     }
 
+    int numBlocos = 0;
+    BlocoCritico *blocos = obterAllBlocos(&ind->solucao->caminhoCritico, &ind->solucao->tamCaminhoCritico, &numBlocos);
 
+    if(blocos == NULL || numBlocos <= 0){
+        printf("Blocos nulos ou numero de blocos igual a 0!");
+        return ind;
+    }else if(blocos == NULL && numBlocos == INT_MAX){
+        printf("Limite inferior atingido para a vizinhanca EN8");
+        return ind;
+    }
+
+    int numCand = (ind->solucao->tamCaminhoCritico * percCand < 1) ? 1 : (int)(ind->solucao->tamCaminhoCritico * percCand);
+
+    Cromossomo *auxCr = NULL;
+    Cromossomo *melhorCr = NULL;
+    int melhorMakespan = INT_MAX;
+    
+    Task *caminhoCritico = calloc(ind->solucao->tamCaminhoCritico, sizeof(Task));
+    for(int i = 0; i < ind->solucao->tamCaminhoCritico; i++){
+        caminhoCritico[i] = clonarTask(&ind->solucao->caminhoCritico[i]);
+    }
+
+    int c = 0;
+    while(c < numCand){
+        int randBloco = rand() % (numBlocos - 1);
+        int randBlocoOpSrc = blocos[randBloco].inicio + rand() % (blocos[randBloco].fim - blocos[randBloco].inicio + 1);
+        if(randBlocoOpSrc != 0 && randBlocoOpSrc != ind->solucao->tamCaminhoCritico - 1 && caminhoCritico[randBlocoOpSrc].jobId != -1){
+            int popIni = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[blocos[randBloco].inicio]);
+            int popFim = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[blocos[randBloco].fim]);
+            int popSrc = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[randBlocoOpSrc]);
+            for(int popDest = 0; popDest < popIni; popDest++){
+                if(clipEN8(ind->solucao, blocos[randBloco], popSrc, popDest, blocos[randBloco].machine)){
+                    auxCr = clonarCromossomo(ind, tamGenes, 1);
+
+                    auxCr->solucao = insert(&auxCr->solucao, popSrc, popDest, blocos[randBloco].machine);
+
+                    int viavel = recalcularSolucaoInsert(auxCr, tamGenes);
+
+                    if(!viavel){
+                        liberarConteudoCromossomo(auxCr);
+                        continue;
+                    }
+
+                    if(melhorMakespan > auxCr->solucao->maxMakespan){
+                        melhorCr = auxCr;
+                        melhorMakespan = melhorCr->solucao->maxMakespan;
+                        liberarConteudoCromossomo(auxCr);
+                    }else{
+                        liberarConteudoCromossomo(auxCr);
+                    }
+                }
+            }
+
+            for(int popDest = popFim + 1; popDest < ind->solucao->machines[blocos[randBloco].machine].numTasks; popDest++){
+                if(clipEN8(ind->solucao, blocos[randBloco], popSrc, popDest, blocos[randBloco].machine)){
+                    auxCr = clonarCromossomo(ind, tamGenes, 1);
+
+                    auxCr->solucao = insert(&auxCr->solucao, popSrc, popDest, blocos[randBloco].machine);
+
+                    int viavel = recalcularSolucaoInsert(auxCr, tamGenes);
+
+                    if(!viavel){
+                        liberarConteudoCromossomo(auxCr);
+                        continue;
+                    }
+
+                    if(melhorMakespan > auxCr->solucao->maxMakespan){
+                        melhorCr = auxCr;
+                        melhorMakespan = melhorCr->solucao->maxMakespan;
+                        liberarConteudoCromossomo(auxCr);
+                    }else{
+                        liberarConteudoCromossomo(auxCr);
+                    }
+                }
+            }
+
+            c++;
+        }
+    }
+
+    if(blocos != NULL){
+        free(blocos);
+    }
+
+    liberarCromossomo(auxCr);
+
+    return (melhorCr != NULL) ? melhorCr : ind;
 }
 
 Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes, Cromossomo *individuosPop, int tamPop){
@@ -2387,7 +2566,7 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
 
     for(int i = 0, j = tamPop - 1; i < tamFilhos; i++, j--){
         if(auxFilhos[i].solucao->maxMakespan >= individuosPop[j].solucao->maxMakespan){
-
+            
         }
     }
 
@@ -2597,7 +2776,7 @@ int main (int argc, char *argv[]){
     clock_t inicio = clock();
     srand(time(NULL));
 
-    if (argc < 3) {
+    if(argc < 3) {
         printf("Uso incorreto!\n");
         printf("Sintaxe esperada: %s <caminho_do_arquivo> <caminho_saida>\n", argv[0]);
         return 1;
@@ -2634,7 +2813,7 @@ int main (int argc, char *argv[]){
 
     FILE *arquivoSaida = fopen(caminho_saida, "w");
 
-    if (arquivoSaida != NULL) {
+    if(arquivoSaida != NULL) {
         printSolutionToFile(arquivoSaida, solution);
         printCaminhoCriticoToFile(arquivoSaida, solution->caminhoCritico, solution->tamCaminhoCritico, solution->maxMakespan);
 
@@ -2650,8 +2829,7 @@ int main (int argc, char *argv[]){
     double tempo_execucao = ((double)(fim - inicio)) / CLOCKS_PER_SEC;
     printf("Tempo de execucao: %.6f segundos\n", tempo_execucao);
 
-    // Libera memória alocada
-    if (solution != NULL){
+    if(solution != NULL){
         liberarSolucao(solution);
     }
 
