@@ -97,7 +97,7 @@ void iniciarInstancias(const char *filePath, int *numJobs, int *numMachines, Job
 
     for (int i = 0; i < *numMachines; i++){
         (*machines)[i].id = i;
-        (*machines)[i].tempoAtual = 1;
+        (*machines)[i].tempoAtual = 0;
         (*machines)[i].numTasks = 0;
         (*machines)[i].tasks = (Task*)malloc(*numJobs * sizeof(Task));
         (*machines)[i].disponivel = 0;
@@ -427,7 +427,7 @@ Task* caminhoCritico(Solution *solution){
     caminhoReverso[tamCaminho++] = atual;
 
     // 3. Retroceder até a primeira tarefa do agendamento (tempo base 1 do spt_twkr)
-    while(atual != NULL && atual->startTime > 1){
+    while(atual != NULL && atual->startTime > 0){
         Task *predJob = NULL;
         Task *predMaq = NULL;
 
@@ -487,8 +487,8 @@ void printCaminhoCritico(Task *caminho, int tamCaminho, int makespan){
                caminho[i].endTime);
         duracaoTotal += caminho[i].duration;
     }
-    int dif = makespan - (duracaoTotal + 1);
-    printf("Duracao acumulada das tarefas: %d | Makespan: %d\n", duracaoTotal+1, makespan);
+    int dif = makespan - (duracaoTotal);
+    printf("Duracao acumulada das tarefas: %d | Makespan: %d\n", duracaoTotal, makespan);
     if(dif == 0) {
         printf("Status: Caminho critico sem folgas (Valido!)\n");
     } else {
@@ -518,8 +518,8 @@ void printCaminhoCriticoToFile(FILE *arquivo, Task *caminho, int tamCaminho, int
                caminho[i].endTime);
         duracaoTotal += caminho[i].duration;
     }
-    int dif = makespan - (duracaoTotal + 1);
-    fprintf(arquivo, "Duracao acumulada das tarefas: %d | Makespan: %d\n", duracaoTotal+1, makespan);
+    int dif = makespan - (duracaoTotal);
+    fprintf(arquivo, "Duracao acumulada das tarefas: %d | Makespan: %d\n", duracaoTotal, makespan);
     if(dif == 0) {
         fprintf(arquivo, "Status: Caminho critico sem folgas (Valido!)\n");
     } else {
@@ -854,7 +854,7 @@ Solution* iniciarSolucaoVazia(Job *jobs,int numJobs, int numMachines, int numTas
     solution->machines = (Machine*)malloc(numMachines * sizeof(Machine));
     for(int m = 0; m < numMachines; m++){
         solution->machines[m].id = m;
-        solution->machines[m].tempoAtual = 1;
+        solution->machines[m].tempoAtual = 0;
         solution->machines[m].numTasks = 0;
         solution->machines[m].tasks = (Task*)malloc(numJobs * sizeof(Task));
         solution->machines[m].disponivel = 0;
@@ -991,8 +991,8 @@ int recalcularSolucaoSeletiva(Solution *solution, int maqId, int posA, int posB)
         }
         
         int novoStart = (tempoPredJob > tempoPredMaq) ? tempoPredJob : tempoPredMaq;
-        if(novoStart < 1){
-            novoStart = 1;
+        if(novoStart < 0){
+            novoStart = 0;
         }
         
         // Se o horário de início mudou, propaga para os sucessores
@@ -1440,7 +1440,7 @@ Cromossomo* inicializarCromossomoTopSPTTWKR(Job *jobs, int numJobs, Machine *mac
     Machine *auxMachines = (Machine*)malloc(numMachines * sizeof(Machine));
     for(int m = 0; m < numMachines; m++){
         auxMachines[m].id = m;
-        auxMachines[m].tempoAtual = 1;
+        auxMachines[m].tempoAtual = 0;
         auxMachines[m].numTasks = 0;
         auxMachines[m].disponivel = 0;
         auxMachines[m].tasks = (Task*)malloc(numJobs * sizeof(Task)); // <-- ALOCA ESPAÇO PARA AS TAREFAS
@@ -1510,7 +1510,7 @@ Cromossomo* inicializarCromossomoTopSPTTWKR(Job *jobs, int numJobs, Machine *mac
 
         int jobFreeTime = (auxJobs[minJobId].operationAtual > 0)                                    //if(auxJobs[minJobId].operationAtual > 0) 
                            ? auxJobs[minJobId].tasks[auxJobs[minJobId].operationAtual - 1].endTime  //jobFreeTime = auxJobs[minJobId].tasks[auxJobs[minJobId].operationAtual - 1].endTime
-                           : 1;                                                                     //else jobFreeTime = 0
+                           : 0;                                                                     //else jobFreeTime = 0
                 
         int realStartTime = (machineFreeTime > jobFreeTime) ? machineFreeTime : jobFreeTime;
 
@@ -1600,11 +1600,11 @@ Solution* decodificacaoGT(Job *jobs, int numJobs, Machine *machines, int numMach
 
     for(int j = 0; j < numJobs; j++){
         opAtual[j] = 0;
-        tempoFimJob[j] = 1; // Base de tempo 1 do projeto
+        tempoFimJob[j] = 0;
     }
     int tempoFimMaq[numMachines];
     for(int m = 0; m < numMachines; m++){
-        tempoFimMaq[m] = 1;
+        tempoFimMaq[m] = 0;
     }
     int geneConsumido[numTasks];
     for(int g = 0; g < numTasks; g++){
@@ -1758,7 +1758,6 @@ void ordenarPopulacao(Populacao *populacao){
     qsort(populacao->individuos, populacao->numIndividuos, sizeof(Cromossomo), compararCromossomos);
 }
 
-
 Populacao* inicializarPopulacao(int numIndividuos, Job *jobs, int numJobs, Machine *machines, int numMachines, float chanceDefault, float percRandInd){
 
     Populacao* populacao = (Populacao*)malloc(sizeof(Populacao));
@@ -1785,6 +1784,85 @@ Populacao* inicializarPopulacao(int numIndividuos, Job *jobs, int numJobs, Machi
     }
 
     return populacao;
+}
+
+int verificaCloneTaskMaquina(Task *t1, Task *t2){
+    if(t1 == NULL || t2 == NULL){
+        printf("\n(verificaCloneTaskMaquina) task nula \n");
+        return -1;
+    }
+
+    if(t1->jobId != t2->jobId) return 0;
+    if(t1->startTime != t2->startTime) return 0;
+    if(t1->endTime != t2->endTime) return 0;
+
+    return 1;
+}
+
+int verificaCloneSolucao(Solution *s1, Solution *s2){
+    if(s1 == NULL || s2 == NULL || s1->numJobs <= 0 || s1->numMachines <= 0 || s1->numTasks <= 0 || s2->numJobs <= 0 || s2->numMachines <= 0 || s2->numTasks <= 0){
+        printf("\n(verificaCloneSolucao) solucao nula ou configuracao da solucao invalida\n");
+        return -1;
+    }
+
+    if(s1->maxMakespan != s2->maxMakespan) return 0;
+    if(s1->totalIdletime != s2->totalIdletime) return 0;
+
+    int numTasks = s1->machines[0].numTasks;
+    int numMachines = s1->numMachines;
+
+    for(int i = 0; i < numMachines; i++){
+        if(s1->machines[i].numTasks != s2->machines[i].numTasks) return 0;
+        for(int j = 0; j < numTasks; j++){
+            if(!verificaCloneTaskMaquina(&s1->machines[i].tasks[j], &s2->machines[i].tasks[j])) return 0;
+        }
+    }
+
+    return 1;
+}
+
+int verificaCloneCromossomo(Cromossomo *c1, Cromossomo *c2, int tamGenes){
+    if(c1 == NULL || c2 == NULL || tamGenes <= 0){
+        printf("\n(verificaCloneCromossomo) cromossomo nulo ou tamanho de genes invalido\n");
+        return -1;
+    }
+
+    if(memcmp(c1->genes, c2->genes, tamGenes * sizeof(int)) != 0) return 0;
+
+    if(!verificaCloneSolucao(c1->solucao, c2->solucao)) return 0;
+
+    return 1;
+}
+
+int verificaCloneCromossomoPop(Cromossomo *ind, int tamPopulacao, Cromossomo *cand, int tamGenes){
+    if(ind == NULL || cand == NULL || tamGenes <= 0){
+        printf("\n(verificaCloneCromossomoPop) individuos/candidato nulo ou inicializacao incorreta\n");
+        return -1;
+    }
+
+    for(int i = 0; i < tamPopulacao; i++){
+        if(verificaCloneCromossomo(&ind[i], cand, tamGenes)) return 0;
+    }
+
+    return 1;
+}
+
+int verMaxCloneCromossomoPop(Cromossomo *ind, int tamPopulacao, Cromossomo *cand, int tamGenes, int maxClones){
+    if(ind == NULL || cand == NULL || tamGenes <= 0 || maxClones < 0){
+        printf("\n(verMaxCloneCromossomoPop) Parametros: tamGenes: %d | maxClones: %d", tamGenes, maxClones);
+        printf("(verMaxCloneCromossomoPop) Individuos/candidato nulo ou inicializacao incorreta\n");
+        return -1;
+    }
+
+    int countClone = 0;
+
+    for(int i = 0; i < tamPopulacao; i++){
+        if(verificaCloneCromossomo(&ind[i], cand, tamGenes)) countClone++;
+
+        if(countClone > maxClones) return 0;
+    }
+
+    return 1;
 }
 
 Cromossomo* torneioBinario(Cromossomo *individuos, int tamGenes, int tamPopulacao, int numCandidatos){
@@ -2144,7 +2222,7 @@ int recalcularSolucaoInsert(Cromossomo *cromossomo, int tamGenes){
     for(int j = 0; j < numJobs; j++){
         for(int op = 0; op < numMachines; op++){
             if(grauEntrada[j][op] == 0){
-                prontos[qtdProntos++] = (NodePronto){j, op, 1};
+                prontos[qtdProntos++] = (NodePronto){j, op, 0};
             }
         }
     }
@@ -2168,10 +2246,10 @@ int recalcularSolucaoInsert(Cromossomo *cromossomo, int tamGenes){
         int m = tJob->machine;
         int pos = posNaMaquina[j][op];
 
-        int tempoPredJob = (op > 0) ? solution->jobs[j].tasks[op - 1].endTime : 1;
-        int tempoPredMaq = (pos > 0) ? solution->machines[m].tasks[pos - 1].endTime : 1;
+        int tempoPredJob = (op > 0) ? solution->jobs[j].tasks[op - 1].endTime : 0;
+        int tempoPredMaq = (pos > 0) ? solution->machines[m].tasks[pos - 1].endTime : 0;
         int novoStart = (tempoPredJob > tempoPredMaq) ? tempoPredJob : tempoPredMaq;
-        if(novoStart < 1) novoStart = 1;
+        if(novoStart < 0) novoStart = 0;
         int novoEnd = novoStart + tJob->duration;
 
         // Atualiza Task no Job e na Máquina
@@ -2192,7 +2270,7 @@ int recalcularSolucaoInsert(Cromossomo *cromossomo, int tamGenes){
             if(grauEntrada[j][op + 1] == 0){
                 int posSuc = posNaMaquina[j][op + 1];
                 int mSuc = solution->jobs[j].tasks[op + 1].machine;
-                int endMaq = (posSuc > 0) ? solution->machines[mSuc].tasks[posSuc - 1].endTime : 1;
+                int endMaq = (posSuc > 0) ? solution->machines[mSuc].tasks[posSuc - 1].endTime : 0;
                 int rs = (novoEnd > endMaq) ? novoEnd : endMaq;
                 prontos[qtdProntos++] = (NodePronto){j, op + 1, rs};
             }
@@ -2205,7 +2283,7 @@ int recalcularSolucaoInsert(Cromossomo *cromossomo, int tamGenes){
             int opSuc = sucMaq->operation;
             grauEntrada[jSuc][opSuc]--;
             if(grauEntrada[jSuc][opSuc] == 0){
-                int endJob = (opSuc > 0) ? solution->jobs[jSuc].tasks[opSuc - 1].endTime : 1;
+                int endJob = (opSuc > 0) ? solution->jobs[jSuc].tasks[opSuc - 1].endTime : 0;
                 int rs = (novoEnd > endJob) ? novoEnd : endJob;
                 prontos[qtdProntos++] = (NodePronto){jSuc, opSuc, rs};
             }
@@ -2315,7 +2393,7 @@ int clipEN8(Solution *solution, BlocoCritico bloco, int posSrc, int posDest, int
 
     if(bloco.fim == solution->tamCaminhoCritico - 1 && posDest > posV) return 0;
 
-    if(bloco.fim == solution->tamCaminhoCritico - 1 && posSrc == solution->tamCaminhoCritico - 1) return 0;
+    if(bloco.fim == solution->tamCaminhoCritico - 1 && posSrc == posV) return 0;
 
     if(posSrc < posDest){
         if(tDest->endTime >= tV->endTime) return 0;
@@ -2448,6 +2526,7 @@ Cromossomo* BILS_EN8(Cromossomo *ind, int tamGenes, float percCand){
                     auxCr = NULL;
                 }
             }
+            tentativas = 0;
             caminhoCritico[randBlocoOpSrc].jobId = -1;
             c++;
         }
@@ -2558,6 +2637,7 @@ Cromossomo* WILS_EN8(Cromossomo *ind, int tamGenes, float percCand){
                     auxCr = NULL;
                 }
             }
+            tentativas = 0;
             caminhoCritico[randBlocoOpSrc].jobId = -1;
             c++;
         }
@@ -2586,7 +2666,7 @@ Cromossomo* BILS_N6(Cromossomo *ind, int tamGenes, float percCand){
         printf("(BILS_N6) Limite inferior atingido para a vizinhanca N6\n");
         return ind;
     }else if(blocos == NULL && numBlocos <= 0){
-        printf("(BILS_N6) Blocos nulos ou numero de blocos igual a 0!\n");
+        // printf("(BILS_N6) Blocos nulos ou numero de blocos igual a 0!\n");
         free(blocos);
         return ind;
     }
@@ -2614,7 +2694,10 @@ Cromossomo* BILS_N6(Cromossomo *ind, int tamGenes, float percCand){
     int melhorMakespan = ind->solucao->maxMakespan;
 
     int c = 0;
-    while(c < numCand){
+    int tentativas = 0;
+    int maxTentativas = numCand * 10;
+    while(c < numCand && tentativas < maxTentativas){
+        tentativas++;
         int randBloco = rand () % numBlocos;
         int randOpSrc = blocos[randBloco].inicio + 1 + rand() % (blocos[randBloco].fim - blocos[randBloco].inicio - 1);
         if(caminhoCritico[randOpSrc].jobId != -1){
@@ -2649,6 +2732,7 @@ Cromossomo* BILS_N6(Cromossomo *ind, int tamGenes, float percCand){
                 }
                 auxCr = NULL;
             }
+            tentativas = 0;
             caminhoCritico[randOpSrc].jobId = -1;
             c++;
         }
@@ -2713,7 +2797,7 @@ Cromossomo *BILS_N7(Cromossomo *ind, int tamGenes, float percCandN){
         printf("(BILS_N7) Limite inferior atingido para a vizinhanca N7\n");
         return ind;
     }else if(blocos == NULL && numBlocos <= 0){
-        printf("(BILS_N7) Blocos nulos ou numero de blocos igual a 0!\n");
+        // printf("(BILS_N7) Blocos nulos ou numero de blocos igual a 0!\n");
         free(blocos);
         return ind;
     }
@@ -2731,7 +2815,10 @@ Cromossomo *BILS_N7(Cromossomo *ind, int tamGenes, float percCandN){
     int melhorMakespan = ind->solucao->maxMakespan;
 
     int c = 0;
-    while(c < numCand){
+    int tentativas = 0;
+    int maxTentativas = numCand * 10;
+    while(c < numCand && tentativas < maxTentativas){
+        tentativas++;
         int randBloco = rand () % numBlocos;
         int randPos = rand () % 2;
         int randOpSrc = (randPos < 1) ? blocos[randBloco].inicio : blocos[randBloco].fim;
@@ -2765,6 +2852,7 @@ Cromossomo *BILS_N7(Cromossomo *ind, int tamGenes, float percCandN){
                 }
                 auxCr = NULL;
             }
+            tentativas = 0;
             caminhoCritico[randOpSrc].jobId = -1;
             c++;
         }
@@ -2929,7 +3017,7 @@ int buscaWEN8(Cromossomo *ind, int tamGenes, float percCandN){
     Cromossomo *crBILS = NULL;
 
     crBILS = WILS_EN8(ind, tamGenes, percCandN);
-    if(crBILS != ind && crBILS->solucao->maxMakespan < ind->solucao->maxMakespan){
+    if(crBILS != ind){
         liberarConteudoCromossomo(ind);
         *ind = *crBILS;
         free(crBILS);
@@ -3020,9 +3108,9 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
                 auxFilhos[r] = *crWEN8;
                 free(crWEN8);
             }
-            auxFilhos[r].chanceR = (auxFilhos[r].chanceR + 0.05f < 0.9f) ? auxFilhos[r].chanceR + 0.01f : 0.9f;
+            auxFilhos[r].chanceR = (auxFilhos[r].chanceR + 0.001f < 0.8f) ? auxFilhos[r].chanceR + 0.001f : 0.8f;
             if(auxFilhos[r].solucao->maxMakespan < individuosPop[idxComp].solucao->maxMakespan){
-                auxFilhos[r].chanceR = (auxFilhos[r].chanceR + 0.05f < 0.9f) ? auxFilhos[r].chanceR + 0.1f : 0.9f;
+                auxFilhos[r].chanceR = (auxFilhos[r].chanceR + 0.1f < 0.8f) ? auxFilhos[r].chanceR + 0.1f : 0.8f;
                 r++;
                 continue;
             }
@@ -3033,7 +3121,7 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
                 if(randChanceR < auxFilhos[r].chanceR){
                     continue;
                 }else{
-                    auxFilhos[r].chanceR = (auxFilhos[r].chanceR - 0.1f > 0.3f) ? auxFilhos[r].chanceR - 0.1f : 0.3f;
+                    auxFilhos[r].chanceR = (auxFilhos[r].chanceR - 0.05f > 0.4f) ? auxFilhos[r].chanceR - 0.05f : 0.4f;
                     r++;
                     continue;
                 }
@@ -3042,7 +3130,7 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
                 if(randChanceR > 1 - auxFilhos[r].chanceR){
                     continue;
                 }else{
-                    auxFilhos[r].chanceR = (auxFilhos[r].chanceR - 0.1f > 0.3f) ? auxFilhos[r].chanceR - 0.1f : 0.3f;
+                    auxFilhos[r].chanceR = (auxFilhos[r].chanceR - 0.05f > 0.4f) ? auxFilhos[r].chanceR - 0.05f : 0.4f;
                     r++;
                     continue;
                 }
@@ -3058,11 +3146,13 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
 }
 
 Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int numMachines, int numIndividuos, int numGeracoes, float chanceDefault,
-                              float percCandidatos, float percCandN, int movWN, float percCandWN, float percRandInd, float chanceMutacao, int intensidadeMutacao, int iterMutGlobal){
+                              float percCandidatos, float percCandN, int movWN, float percCandWN, float percRandInd, float chanceMutacao, int intensidadeMutacao,
+                              float percMutGlobal, int iterMutGlobal, float percClones, int iterResetClones, float percClonesReset){
     
     if(jobs == NULL || numJobs <= 0 || machines == NULL || numMachines <= 0 || numIndividuos <= 1 || numGeracoes <= 0 || chanceDefault <= 0.0 || chanceDefault > 1.0 ||
-        percCandidatos <= 0.0 || percCandidatos > 1.0 || percCandN <= 0.0 || percCandN > 1.0 || percRandInd <= 0.0 || percRandInd > 1.0 || chanceMutacao < 0.0 || chanceMutacao > 1.0 ||
-        intensidadeMutacao < 0 || iterMutGlobal > numGeracoes || iterMutGlobal <= 0 || percCandWN <= 0 || percCandWN > 1.0 || movWN <= 0){
+       percCandidatos <= 0.0 || percCandidatos > 1.0 || percCandN <= 0.0 || percCandN > 1.0 || percRandInd <= 0.0 || percRandInd > 1.0 || chanceMutacao < 0.0 || chanceMutacao > 1.0 ||
+       intensidadeMutacao < 0 || iterMutGlobal > numGeracoes || iterMutGlobal <= 0 || percCandWN <= 0 || percCandWN > 1.0 || movWN <= 0 || percClones <= 0.0 || percClones > 1.0 ||
+       iterResetClones >= numGeracoes || (iterResetClones != 0 && iterResetClones <= iterMutGlobal) || percClonesReset > percClones){
             printf("Erro na inicializacao do algoritmo memetico!\n");
             return NULL;
     }
@@ -3070,10 +3160,22 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
     if(numCandidatos % 2 != 0) numCandidatos--;
     if(numCandidatos < 2) numCandidatos = 2;
 
+    int numMaxClones = (numIndividuos * percClones < 1) ? 1 : (int)numIndividuos * percClones;
+    int numMaxClonesReset; 
+    if(percClonesReset == 0.0){
+        numMaxClonesReset = 0;
+    }else{
+        if(numIndividuos * percClonesReset < 1) numMaxClonesReset = 1;
+        else numMaxClonesReset = (int)numIndividuos * percClonesReset;
+    }
+
     float limCross = 0.50f; // Limite de probabilidade de crossover entre POX e LOX (POX se probCross < limCross / LOX se probCross > limCross / POX e LOX se probCross = limCross)
-    int indMutGlobal = numIndividuos - 2;
+    int indMutGlobal = (numIndividuos - (numIndividuos * percMutGlobal) < 1) ? 1 : numIndividuos - (numIndividuos * percMutGlobal);
     
     int countEstag = 0;
+    int countEstagReset = 0;
+
+    /*-------------------- INICIALIZACAO DA POPULACAO --------------------*/
     Populacao *populacao = inicializarPopulacao(numIndividuos, jobs, numJobs, machines, numMachines, chanceDefault, percRandInd);
 
     int tamGenes = numJobs * numMachines; 
@@ -3097,6 +3199,7 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
 
         ordenarPopulacao(populacao);
 
+        /*-------------------- SELECAO DE PAIS --------------------*/ 
         Cromossomo *pais = torneioBinario(populacao->individuos, tamGenes, numIndividuos, numCandidatos);
         Cromossomo *auxPOX = (Cromossomo*)malloc(numCandidatos * sizeof(Cromossomo));
         Cromossomo *auxLOX = (Cromossomo*)malloc(numCandidatos * sizeof(Cromossomo));
@@ -3110,20 +3213,33 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
             auxLOX[lx].solucao = NULL;
         }
 
+        int *usado = (int*)calloc(numCandidatos, sizeof(int));
         int p = 0;
-    
+
         while(p < numCandidatos){
             for(int i = 0; i < numCandidatos; i++){
-                if(pais[i].solucao != NULL){
+                if(!usado[i] && pais[i].solucao != NULL){
                     Cromossomo *pai1 = &pais[i];
-                    pais[i].solucao = NULL;
+                    usado[i] = 1;
 
+                    int numTentativasP2 = 0;
                     int randP2 = rand() % numCandidatos;
-                    while(pais[randP2].solucao == NULL){
+                    while((randP2 == i || usado[randP2] || pais[randP2].solucao == NULL || verificaCloneCromossomo(pai1, &pais[randP2], tamGenes)) && numTentativasP2 < numCandidatos / 2){
                         randP2 = rand() % numCandidatos;
+                        numTentativasP2++;
                     }
+
+                    if(randP2 == i || usado[randP2] || pais[randP2].solucao == NULL){
+                        for(int k = 0; k < numCandidatos; k++){
+                            if(k != i && !usado[k] && pais[k].solucao != NULL){
+                                randP2 = k;
+                                break;
+                            }
+                        }
+                    }
+
                     Cromossomo *pai2 = &pais[randP2];
-                    pais[randP2].solucao = NULL;
+                    usado[randP2] = 1;
 
                     float probCross = (float)(rand()) / (float)RAND_MAX;
 
@@ -3162,6 +3278,7 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
                 }
             }
         }
+        free(usado);
 
         if((tamPOX + tamLOX) != numCandidatos){
             printf("Erro no Crossover dos candidatos \n");
@@ -3210,7 +3327,17 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
         free(auxPOX);
         free(auxLOX);
 
+        /*-------------------- MUTACAO ALEATORIA --------------------*/
         for(int m = 0; m < tamFilhos; m++){
+            if(!verificaCloneCromossomoPop(populacao->individuos, numIndividuos, &filhos[m], tamGenes)){
+                Cromossomo *auxM = mutacao(&filhos[m], tamGenes);
+                if(auxM != NULL && auxM != &filhos[m]){
+                    liberarConteudoCromossomo(&filhos[m]);
+                    filhos[m] = *auxM;
+                    free(auxM);
+                    continue;
+                }
+            }
             float randM = (rand() % 100) / 100.0f;
             if(randM < chanceMutacao){
                 Cromossomo *auxM = mutacao(&filhos[m], tamGenes);
@@ -3229,9 +3356,13 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
         }
         free(oldFilhos);
 
-        int pontUltSub = numIndividuos - numCandidatos - 1;
+        int pontUltSub = numIndividuos - numCandidatos;
 
         for(int i = 0; i < tamFilhos; i++){
+            if(!verMaxCloneCromossomoPop(populacao->individuos, numIndividuos, &filhos[i], tamGenes, numMaxClones)){
+                liberarConteudoCromossomo(&filhos[i]);
+                continue;
+            }
             int inserido = 0;
             for(int j = pontUltSub; j < numIndividuos; j++){
                 if(filhos[i].solucao->maxMakespan < populacao->individuos[j].solucao->maxMakespan){
@@ -3257,11 +3388,14 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
 
         if(populacao->melhorSolucao != NULL && populacao->individuos[0].solucao->maxMakespan == populacao->melhorSolucao->solucao->maxMakespan){
             countEstag++;
+            countEstagReset++;
         }
 
         if(populacao->melhorSolucao == NULL || populacao->individuos[0].solucao->maxMakespan < populacao->melhorSolucao->solucao->maxMakespan){
             liberarCromossomo(populacao->melhorSolucao);
             populacao->melhorSolucao = clonarCromossomo(&populacao->individuos[0], tamGenes, 1);
+            countEstag = 0;
+            countEstagReset = 0;
         }
 
         if(countEstag > iterMutGlobal){
@@ -3279,6 +3413,33 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
             }
 
             countEstag = 0;
+        }
+
+        if(iterResetClones > 0){
+            if(countEstagReset > iterResetClones){
+                printf("[Geracao %d] ==== Reset global nos clones aplicada | Clones maximos aceitos no reset: %d ====\n", geracao, numMaxClonesReset);
+                for(int u = numIndividuos - 1; u > 0; u--){
+                    if(!verMaxCloneCromossomoPop(populacao->individuos, numIndividuos, &populacao->individuos[u], tamGenes, numMaxClonesReset)){
+                        Cromossomo *auxRG = inicializarCromossomoTopSPTTWKR(jobs, numJobs, machines, numMachines);
+                        if(auxRG == NULL){
+                            printf("Erro ao inicializar individuo auxRG no reset global\n");
+                            continue;
+                        }
+                        auxRG->solucao = decodificacaoGT(jobs, numJobs, machines, numMachines, auxRG);
+                        if(auxRG->solucao == NULL){
+                            printf("Erro na decodificacao do individuo auxRG\n");
+                            liberarCromossomo(auxRG);
+                            continue;
+                        }
+                        
+                        liberarConteudoCromossomo(&populacao->individuos[u]);
+                        populacao->individuos[u] = *auxRG;
+                        free(auxRG);
+
+                    }
+                }
+                countEstagReset = 0;
+            }
         }
 
         ordenarPopulacao(populacao);
@@ -3308,9 +3469,9 @@ int main (int argc, char *argv[]){
     clock_t inicio = clock();
     srand(time(NULL));
 
-    if(argc < 12) {
+    if(argc < 17) {
         printf("Uso incorreto!\n");
-        printf("Sintaxe esperada: %s <caminho_do_arquivo> <caminho_saida> <numero_de_iteracoes> <tamanho_da_populacao> <percentual_de_candidatos> <percentual_de_candidatos_N> <numero_de_movimentos_ruins> <percentual_de_candidatos_WEN8> <percentual_de_individuos_aleatorios> <chance de mutacao> <intensidade da mutacao global>\n", argv[0]);
+        printf("Sintaxe esperada: %s <caminho_do_arquivo> <caminho_saida> <numero_de_iteracoes> <tamanho_da_populacao> <percentual_de_candidatos> <percentual_de_candidatos_N> <numero_de_movimentos_ruins> <percentual_de_candidatos_WEN8> <percentual_de_individuos_aleatorios> <chance_de_mutacao> <intensidade da mutacao global> <percentual_da_populacao_mutacao_global> <iteracoes_para_mutacao_global> <percentual_de_clones_na_populacao> <iteracoes_para_reset_global_de_clone> <percentual_de_clones_resetados_na_populacao>\n", argv[0]);
         return 1;
     }
 
@@ -3364,12 +3525,29 @@ int main (int argc, char *argv[]){
     long intensidadeMutL = strtol(argv[11], &intensidadeMutC, 10);
     int intensidadeMut = (int)intensidadeMutL;
 
+    char *percMutGlobalC;
+    long percMutGlobalL = strtol(argv[12], &percMutGlobalC, 10);
+    float percMutGlobal = (float)percMutGlobalL / 100.0;
+
     char *iterMutGlobalC;
-    long iterMutGlobalL = strtol(argv[12], &iterMutGlobalC, 10);
+    long iterMutGlobalL = strtol(argv[13], &iterMutGlobalC, 10);
     int iterMutGlobal = (int)iterMutGlobalL;
 
+    char *percClonesC;
+    long percClonesL = strtol(argv[14], &percClonesC, 10);
+    float percClones = (float)percClonesL / 100.0;
 
-    Cromossomo *cromossomo = algoritmoMemetico(jobs, numJobs, machines, numMachines, ind, iter, 0.5, percCand, percCandN, movWN, percCandWN, percRandInd, chanceMut, intensidadeMut, iterMutGlobal);
+    char *iterResetClonesC;
+    long iterResetClonesL = strtol(argv[15], &iterResetClonesC, 10);
+    int iterResetClones = (int)iterResetClonesL;
+
+    char *percClonesResetC;
+    long percClonesResetL = strtol(argv[16], &percClonesResetC, 10);
+    float percClonesReset = (float)percClonesResetL / 100.0;
+
+
+
+    Cromossomo *cromossomo = algoritmoMemetico(jobs, numJobs, machines, numMachines, ind, iter, 0.5, percCand, percCandN, movWN, percCandWN, percRandInd, chanceMut, intensidadeMut, percMutGlobal, iterMutGlobal, percClones, iterResetClones, percClonesReset);
     Solution *solution = clonarSolution(cromossomo->solucao);
     //printMachines(result, numMachines);
 
