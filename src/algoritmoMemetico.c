@@ -2168,6 +2168,43 @@ int podaLimiteInferiorInsert(Solution *sol, int posSrc, int posDest, int m, int 
     return 1;
 }
 
+int calcularLimiteInferior(Job *jobs, int numJobs, int numMachines) {
+    if (jobs == NULL || numJobs <= 0 || numMachines <= 0) {
+        return 0;
+    }
+
+    int *cargaMaquinas = (int*)calloc(numMachines, sizeof(int));
+    if (cargaMaquinas == NULL) {
+        return 0;
+    }
+
+    int maxJob = 0;
+    for (int i = 0; i < numJobs; i++) {
+        int somaJob = 0;
+        for (int j = 0; j < jobs[i].numTasks; j++) {
+            int dur = jobs[i].tasks[j].duration;
+            int maq = jobs[i].tasks[j].machine;
+            somaJob += dur;
+            if (maq >= 0 && maq < numMachines) {
+                cargaMaquinas[maq] += dur;
+            }
+        }
+        if (somaJob > maxJob) {
+            maxJob = somaJob;
+        }
+    }
+
+    int maxMaq = 0;
+    for (int m = 0; m < numMachines; m++) {
+        if (cargaMaquinas[m] > maxMaq) {
+            maxMaq = cargaMaquinas[m];
+        }
+    }
+
+    free(cargaMaquinas);
+    return (maxJob > maxMaq) ? maxJob : maxMaq;
+}
+
 int recalcularSolucaoInsert(Cromossomo *cromossomo, int tamGenes){
     if(cromossomo == NULL || cromossomo->solucao == NULL || cromossomo->genes == NULL){
         return 0;
@@ -2339,6 +2376,48 @@ int* caminhoCriticoGenes(Cromossomo *ind, int tamGenes){
     return maskGenes;
 }
 
+int clipN5(Solution *solution, BlocoCritico bloco, int posSrc, int posDest, int m){
+    if(solution == NULL || solution->caminhoCritico == NULL || solution->tamCaminhoCritico <= 0){
+        return 0;
+    }
+
+    if(bloco.tam < 2 || m != bloco.machine){
+        return 0;
+    }
+
+    int dif = posSrc - posDest;
+    if(dif != 1 && dif != -1){
+        return 0;
+    }
+
+    int posU = obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.inicio]);
+    int posV = obterPosicaoNaMaquina(solution, &solution->caminhoCritico[bloco.fim]);
+    if(posU < 0 || posV < 0){
+        return 0;
+    }
+
+    int posA = (posSrc < posDest) ? posSrc : posDest;
+    int posB = posA + 1;
+
+    if(posA < posU || posB > posV){
+        return 0;
+    }
+
+    if(posA != posU && posB != posV){
+        return 0;
+    }
+
+    if(bloco.inicio == 0 && posA == posU){
+        return 0;
+    }
+
+    if(bloco.fim == solution->tamCaminhoCritico - 1 && posB == posV){
+        return 0;
+    }
+
+    return 1;
+}
+
 int clipN6(Solution *solution, BlocoCritico bloco, int posSrc, int posDest, int m){
     Task *tSrc = &solution->machines[m].tasks[posSrc];
     Task *tDest = &solution->machines[m].tasks[posDest];
@@ -2448,10 +2527,10 @@ Cromossomo* BILS_EN8(Cromossomo *ind, int tamGenes, float percCand){
     BlocoCritico *blocos = obterBlocosAll(ind->solucao->caminhoCritico, ind->solucao->tamCaminhoCritico, &numBlocos);
 
     if(blocos == NULL && numBlocos == INT_MAX){
-        printf("(BILS_EN8) Blocos nulos ou numero de blocos igual a 0!\n");
-        return ind;
+        //printf("(BILS_EN8) Limite inferior atingido para a vizinhanca EN8\n");
+        return NULL;
     }else if(blocos == NULL || numBlocos <= 0){
-        printf("(BILS_EN8) Limite inferior atingido para a vizinhanca EN8\n");
+        printf("(BILS_EN8) Blocos nulos ou numero de blocos igual a 0!\n");
         return ind;
     }
 
@@ -2552,10 +2631,10 @@ Cromossomo* WILS_EN8(Cromossomo *ind, int tamGenes, float percCand){
     BlocoCritico *blocos = obterBlocosAll(ind->solucao->caminhoCritico, ind->solucao->tamCaminhoCritico, &numBlocos);
 
     if(blocos == NULL && numBlocos == INT_MAX){
-        printf("(WILS_EN8) Blocos nulos ou numero de blocos igual a 0!\n");
-        return ind;
+        //printf("(WILS_EN8) Limite inferior atingido para a vizinhanca EN8\n");
+        return NULL;
     }else if(blocos == NULL || numBlocos <= 0){
-        printf("(WILS_EN8) Limite inferior atingido para a vizinhanca EN8\n");
+        printf("(WILS_EN8) Blocos nulos ou numero de blocos igual a 0!\n");
         return ind;
     }
     
@@ -2665,7 +2744,7 @@ Cromossomo* BILS_N6(Cromossomo *ind, int tamGenes, float percCand){
     if(blocos == NULL && numBlocos == INT_MAX){
         printf("(BILS_N6) Limite inferior atingido para a vizinhanca N6\n");
         return ind;
-    }else if(blocos == NULL && numBlocos <= 0){
+    }else if(blocos == NULL || numBlocos <= 0){
         // printf("(BILS_N6) Blocos nulos ou numero de blocos igual a 0!\n");
         free(blocos);
         return ind;
@@ -2796,7 +2875,7 @@ Cromossomo *BILS_N7(Cromossomo *ind, int tamGenes, float percCandN){
     if(blocos == NULL && numBlocos == INT_MAX){
         printf("(BILS_N7) Limite inferior atingido para a vizinhanca N7\n");
         return ind;
-    }else if(blocos == NULL && numBlocos <= 0){
+    }else if(blocos == NULL || numBlocos <= 0){
         // printf("(BILS_N7) Blocos nulos ou numero de blocos igual a 0!\n");
         free(blocos);
         return ind;
@@ -2928,6 +3007,118 @@ Cromossomo *BILS_N7(Cromossomo *ind, int tamGenes, float percCandN){
     return (melhorCr != NULL) ? melhorCr : ind;
 }
 
+Cromossomo* BILS_N5(Cromossomo *ind, int tamGenes, float percCandN){
+    if(ind == NULL || tamGenes <= 0){
+        printf("(BILS_N5) Erro no cromossomo ou no tamanho do genes\n");
+        return NULL;
+    }
+
+    int numBlocos = 0;
+    BlocoCritico *blocos = obterBlocos(ind->solucao->caminhoCritico, ind->solucao->tamCaminhoCritico, &numBlocos);
+
+    if(blocos == NULL && numBlocos == INT_MAX){
+        printf("(BILS_N5) Limite inferior atingido para a vizinhanca N5\n");
+        return ind;
+    }else if(blocos == NULL || numBlocos <= 0){
+        // printf("(BILS_N5) Blocos nulos ou numero de blocos igual a 0!\n");
+        free(blocos);
+        return ind;
+    }
+
+    int numCandT = numBlocos * 2;
+    int numCand = (numCandT * percCandN < 1) ? 1 : numCandT * percCandN;
+
+    Task *caminhoCritico = calloc(ind->solucao->tamCaminhoCritico, sizeof(Task));
+    for(int i = 0; i < ind->solucao->tamCaminhoCritico; i++){
+        caminhoCritico[i] = clonarTask(&ind->solucao->caminhoCritico[i]);
+    }
+
+    Cromossomo *auxCr = NULL;
+    Cromossomo *melhorCr = NULL;
+    int melhorMakespan = ind->solucao->maxMakespan;
+
+        int c = 0;
+    int tentativas = 0;
+    int maxTentativas = numCand * 10;
+    while(c < numCand && tentativas < maxTentativas){
+        tentativas++;
+        int randBloco = rand () % numBlocos;
+        if(blocos[randBloco].tam == 2){
+            int popSrc = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[blocos[randBloco].inicio]);
+            int popDest = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[blocos[randBloco].fim]);
+
+            if(!caminhoCritico[blocos[randBloco].inicio].jobId != -1 && !caminhoCritico[blocos[randBloco].fim].jobId != -1){
+                auxCr = clonarCromossomo(ind, tamGenes, 1);
+
+                if(clipN5(auxCr->solucao, blocos[randBloco], popSrc, popDest, blocos[randBloco].machine)){
+                    auxCr->solucao = swap(auxCr->solucao, popSrc, popDest, blocos[randBloco].machine);
+
+                    int viavel = recalcularSolucaoInsert(auxCr, tamGenes);
+
+                    if(!viavel){
+                        liberarCromossomo(auxCr);
+                        auxCr = NULL;
+                        continue;
+                    }
+
+                    if(melhorMakespan > auxCr->solucao->maxMakespan){
+                        if(melhorCr != NULL) liberarCromossomo(melhorCr);
+                        melhorCr = auxCr;
+                        melhorMakespan = melhorCr->solucao->maxMakespan;
+                    }else{
+                        liberarCromossomo(auxCr);
+                    }
+                }else{
+                    liberarCromossomo(auxCr);
+                }
+                auxCr = NULL;
+            }
+            tentativas = 0;
+            caminhoCritico[blocos[randBloco].inicio].jobId = -1;
+            caminhoCritico[blocos[randBloco].inicio].jobId = -1;
+        }else{
+            int randPos = rand () % 2;
+            int randOpSrc = (randPos < 1) ? blocos[randBloco].inicio : blocos[randBloco].fim;
+            if(caminhoCritico[randOpSrc].jobId != -1){
+                int popSrc = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[randOpSrc]);
+                int popDest;
+                if(popSrc == blocos[randBloco].inicio) popDest = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[randOpSrc + 1]);
+                else popDest = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[randOpSrc - 1]);
+                auxCr = clonarCromossomo(ind, tamGenes, 1);
+                if(clipN5(auxCr->solucao, blocos[randBloco], popSrc, popDest, blocos[randBloco].machine)){
+                    
+                    auxCr->solucao = swap(auxCr->solucao, popSrc, popDest, blocos[randBloco].machine);
+
+                    int viavel = recalcularSolucaoInsert(auxCr, tamGenes);
+
+                    if(!viavel){
+                        liberarCromossomo(auxCr);
+                        auxCr = NULL;
+                        continue;
+                    }
+
+                    if(melhorMakespan > auxCr->solucao->maxMakespan){
+                        if(melhorCr != NULL) liberarCromossomo(melhorCr);
+                        melhorCr = auxCr;
+                        melhorMakespan = melhorCr->solucao->maxMakespan;
+                    }else{
+                        liberarCromossomo(auxCr);
+                    }
+                }else{
+                    liberarCromossomo(auxCr);
+                }
+                auxCr = NULL;
+
+
+            }   
+            caminhoCritico[randOpSrc].jobId = -1;
+        }
+        tentativas = 0;
+        c++;
+    }
+
+}
+
 int buscaN67(Cromossomo *ind, int tamGenes, float limBILS, float percCandN){
     if(ind == NULL || tamGenes <= 0 || limBILS < 0.0f || limBILS > 1.0f){
         printf("(buscaN67) Erro nos parâmetros");
@@ -2996,6 +3187,9 @@ int buscaBEN8(Cromossomo *ind, int tamGenes, float percCandN){
     Cromossomo *crBILS = NULL;
 
     crBILS = BILS_EN8(ind, tamGenes, percCandN);
+    if(crBILS == NULL){
+        return -1;
+    }
     if(crBILS != ind && crBILS->solucao->maxMakespan < ind->solucao->maxMakespan){
         liberarConteudoCromossomo(ind);
         *ind = *crBILS;
@@ -3014,17 +3208,20 @@ int buscaWEN8(Cromossomo *ind, int tamGenes, float percCandN){
         return 0;
     }
 
-    Cromossomo *crBILS = NULL;
+    Cromossomo *crWILS = NULL;
 
-    crBILS = WILS_EN8(ind, tamGenes, percCandN);
-    if(crBILS != ind){
+    crWILS = WILS_EN8(ind, tamGenes, percCandN);
+    if(crWILS == NULL){
+        return -1;
+    }
+    if(crWILS != ind){
         liberarConteudoCromossomo(ind);
-        *ind = *crBILS;
-        free(crBILS);
+        *ind = *crWILS;
+        free(crWILS);
         return 1;
     }
         
-    if(crBILS != ind) liberarCromossomo(crBILS);
+    if(crWILS != ind) liberarCromossomo(crWILS);
 
     return 0;
 }
@@ -3058,7 +3255,7 @@ Cromossomo* mutacao(Cromossomo *ind, int tamGenes){
     return (auxCr != NULL) ? auxCr : ind;
 }
 
-Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes, Cromossomo *individuosPop, int tamPop, float percCandN, int movWN, float percCandWN){
+Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes, Cromossomo *individuosPop, int tamPop, float percCandN, int movWN, float percCandWN, int flagLB){
     if(filhos == NULL || tamGenes <= 0 || tamFilhos <= 0 || individuosPop == NULL || tamPop <= 0 || percCandN < 0.0f || percCandN > 1.0f){
         printf("(buscalocalCromossomo) Erro no cromossomo ou no tamanho do genes\n");
         return NULL;
@@ -3082,7 +3279,12 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
         }
 
         flagBEN8 = buscaBEN8(&auxFilhos[f], tamGenes, percCandN);
-        if(!flagBEN8) f++;
+        if(flagBEN8 == 0) f++;
+        else if(flagBEN8 == -1){
+            flagLB = 1;
+            ordernarCromossomos(auxFilhos, tamFilhos);
+            return auxFilhos;
+        }
     }
 
     ordernarCromossomos(auxFilhos, tamFilhos);
@@ -3096,7 +3298,7 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
             // printf("Busca local EN8 no filho %d: %s\n", r, auxFilhos[r].solucao->maxMakespan < individuosPop[p].solucao->maxMakespan ? "Melhoria encontrada" : "Sem melhoria");
             crWEN8 = clonarCromossomo(&auxFilhos[r], tamGenes, 1);
             for(int wm = 0; wm < movWN; wm++){
-                buscaWEN8(crWEN8, tamGenes, percCandWN);
+                (buscaWEN8(crWEN8, tamGenes, percCandWN) == -1);
             }
             int flagB67 = 1;
             while(flagB67){
@@ -3147,11 +3349,11 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
 
 Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int numMachines, int numIndividuos, int numGeracoes, float chanceDefault,
                               float percCandidatos, float percCandN, int movWN, float percCandWN, float percRandInd, float chanceMutacao, int intensidadeMutacao,
-                              float percMutGlobal, int iterMutGlobal, float percClones, int iterResetClones, float percClonesReset){
+                              float percMutGlobal, int iterMutGlobal, float percClones, int iterResetClones, float percClonesReset, int limiteInferior){
     
     if(jobs == NULL || numJobs <= 0 || machines == NULL || numMachines <= 0 || numIndividuos <= 1 || numGeracoes <= 0 || chanceDefault <= 0.0 || chanceDefault > 1.0 ||
        percCandidatos <= 0.0 || percCandidatos > 1.0 || percCandN <= 0.0 || percCandN > 1.0 || percRandInd <= 0.0 || percRandInd > 1.0 || chanceMutacao < 0.0 || chanceMutacao > 1.0 ||
-       intensidadeMutacao < 0 || iterMutGlobal > numGeracoes || iterMutGlobal <= 0 || percCandWN <= 0 || percCandWN > 1.0 || movWN <= 0 || percClones <= 0.0 || percClones > 1.0 ||
+       intensidadeMutacao < 0 || iterMutGlobal > numGeracoes || iterMutGlobal <= 0 || percCandWN <= 0 || percCandWN > 1.0 || movWN <= 0 || percClones <= 0.00 || percClones > 1.0 ||
        iterResetClones >= numGeracoes || (iterResetClones != 0 && iterResetClones <= iterMutGlobal) || percClonesReset > percClones){
             printf("Erro na inicializacao do algoritmo memetico!\n");
             return NULL;
@@ -3177,6 +3379,14 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
 
     /*-------------------- INICIALIZACAO DA POPULACAO --------------------*/
     Populacao *populacao = inicializarPopulacao(numIndividuos, jobs, numJobs, machines, numMachines, chanceDefault, percRandInd);
+
+    if(limiteInferior <= 0){
+        limiteInferior = calcularLimiteInferior(jobs, numJobs, numMachines);
+    }
+
+    printf("Limite inferior (LB) utilizado para parada: %d\n", limiteInferior);
+
+    int flagLB = 0;
 
     int tamGenes = numJobs * numMachines; 
 
@@ -3350,7 +3560,7 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
         }
 
         Cromossomo *oldFilhos = filhos;
-        filhos = buscaLocalCromossomo(oldFilhos, tamFilhos, tamGenes, populacao->individuos, numIndividuos, percCandN, movWN, percCandWN);
+        filhos = buscaLocalCromossomo(oldFilhos, tamFilhos, tamGenes, populacao->individuos, numIndividuos, percCandN, movWN, percCandWN, flagLB);
         for(int i = 0; i < tamFilhos; i++){
             liberarConteudoCromossomo(&oldFilhos[i]);
         }
@@ -3398,6 +3608,10 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
             countEstagReset = 0;
         }
 
+        if(flagLB == 1){
+            return populacao->melhorSolucao;
+        }
+
         if(countEstag > iterMutGlobal){
             printf("[Geracao %d] ==== Mutacao global aplicada | Intensidade: %d ====\n", geracao, intensidadeMutacao);
             for(int intensidade = 0; intensidade < intensidadeMutacao; intensidade++){
@@ -3443,6 +3657,12 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
         }
 
         ordenarPopulacao(populacao);
+
+        if(limiteInferior > 0 && populacao->individuos[0].solucao->maxMakespan <= limiteInferior){
+            printf("[Geracao %d] Limite inferior (%d) atingido! Melhor makespan: %d. Encerrando.\n",
+                   geracao, limiteInferior, populacao->individuos[0].solucao->maxMakespan);
+            break;
+        }
 
         // int *maskGenes = caminhoCriticoGenes(&populacao->individuos[0], tamGenes);
         // printf("[Geracao %d] Caminho Critico Genes do melhor individuo:", geracao);
@@ -3545,9 +3765,9 @@ int main (int argc, char *argv[]){
     long percClonesResetL = strtol(argv[16], &percClonesResetC, 10);
     float percClonesReset = (float)percClonesResetL / 100.0;
 
+    int limiteInferior = (argc > 17) ? (int)strtol(argv[17], NULL, 10) : 0;
 
-
-    Cromossomo *cromossomo = algoritmoMemetico(jobs, numJobs, machines, numMachines, ind, iter, 0.5, percCand, percCandN, movWN, percCandWN, percRandInd, chanceMut, intensidadeMut, percMutGlobal, iterMutGlobal, percClones, iterResetClones, percClonesReset);
+    Cromossomo *cromossomo = algoritmoMemetico(jobs, numJobs, machines, numMachines, ind, iter, 0.5, percCand, percCandN, movWN, percCandWN, percRandInd, chanceMut, intensidadeMut, percMutGlobal, iterMutGlobal, percClones, iterResetClones, percClonesReset, limiteInferior);
     Solution *solution = clonarSolution(cromossomo->solucao);
     //printMachines(result, numMachines);
 
