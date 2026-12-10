@@ -1754,7 +1754,7 @@ int torneioRT(Cromossomo *individuos, Cromossomo *filhos, int tamGenes, int tamP
                 p1 = rand() % limInf;
                 p2 = p1 + distW;
             }else{
-                p1 = limSup - 1 + rand() % tamPopulacao - limSup;
+                p1 = limSup - 1 + (rand() % (tamPopulacao - limSup));
                 p2 = p1 - distW;
             }
 
@@ -1856,6 +1856,7 @@ Cromossomo* crossoverPOX(Cromossomo *pai1, Cromossomo *pai2, Job *jobs, int numJ
         filho->genes[f] = -1;
     }
     filho->chanceR = (pai1->chanceR + pai2->chanceR) / 2.0f;
+    resetarRoletaN(filho);
 
     int *genesP2 = (int*)malloc(tamGenes * sizeof(int));
     for(int f = 0; f < tamGenes; f++){
@@ -1941,8 +1942,8 @@ Cromossomo* crossoverLOX(Cromossomo *pai1, Cromossomo *pai2, Job *jobs, int numJ
     for(int f = 0; f < tamGenes; f++){
         filho->genes[f] = -1;
     }
-
     filho->chanceR = (pai1->chanceR + pai2->chanceR) / 2.0f;
+    resetarRoletaN(filho);
 
     int *genesP2 = (int*)malloc(tamGenes * sizeof(int));
     for(int f = 0; f < tamGenes; f++){
@@ -2702,12 +2703,13 @@ Cromossomo* BILS_N6(Cromossomo *ind, int tamGenes, float percCand){
         if(caminhoCritico[randOpSrc].jobId != -1){
             int popSrc = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[randOpSrc]);
             for(int opd = blocos[randBloco].inicio; opd <= blocos[randBloco].fim; opd++){
-                auxCr = clonarCromossomo(ind, tamGenes, 1);
-                int popDest = obterPosicaoNaMaquina(auxCr->solucao, &auxCr->solucao->caminhoCritico[opd]);
+                int popDest = obterPosicaoNaMaquina(ind->solucao, &ind->solucao->caminhoCritico[opd]);
                 
                 if(randOpSrc != opd &&
-                    clipN6(auxCr->solucao, blocos[randBloco], popSrc, popDest, blocos[randBloco].machine) && 
-                    podaLimiteInferiorInsert(auxCr->solucao, popSrc, popDest, blocos[randBloco].machine, melhorMakespan)){
+                    clipN6(ind->solucao, blocos[randBloco], popSrc, popDest, blocos[randBloco].machine)
+                    /*&& podaLimiteInferiorInsert(auxCr->solucao, popSrc, popDest, blocos[randBloco].machine, melhorMakespan)*/){
+
+                    auxCr = clonarCromossomo(ind, tamGenes, 1);
                 
                     auxCr->solucao = insert(auxCr->solucao, popSrc, popDest, blocos[randBloco].machine);
 
@@ -2726,10 +2728,9 @@ Cromossomo* BILS_N6(Cromossomo *ind, int tamGenes, float percCand){
                     }else{
                         liberarCromossomo(auxCr);
                     }
-                }else{
-                    liberarCromossomo(auxCr);
+
+                    auxCr = NULL;
                 }
-                auxCr = NULL;
             }
             tentativas = 0;
             caminhoCritico[randOpSrc].jobId = -1;
@@ -2824,10 +2825,10 @@ Cromossomo *BILS_N7(Cromossomo *ind, int tamGenes, float percCandN){
         if(caminhoCritico[randOpSrc].jobId != -1){
             int popSrc = obterPosicaoNaMaquina(ind->solucao, &caminhoCritico[randOpSrc]);
             for(int opd = blocos[randBloco].inicio + 1; opd < blocos[randBloco].fim; opd++){
-                auxCr = clonarCromossomo(ind, tamGenes, 1);
-                int popDest = obterPosicaoNaMaquina(auxCr->solucao, &auxCr->solucao->caminhoCritico[opd]);
-                if(clipN7(auxCr->solucao, blocos[randBloco], popSrc, popDest, blocos[randBloco].machine) &&
-                    podaLimiteInferiorInsert(auxCr->solucao, popSrc, popDest, blocos[randBloco].machine, melhorMakespan)){
+                int popDest = obterPosicaoNaMaquina(ind->solucao, &ind->solucao->caminhoCritico[opd]);
+                if(clipN7(ind->solucao, blocos[randBloco], popSrc, popDest, blocos[randBloco].machine)
+                    /*&& podaLimiteInferiorInsert(auxCr->solucao, popSrc, popDest, blocos[randBloco].machine, melhorMakespan)*/){
+                    auxCr = clonarCromossomo(ind, tamGenes, 1);
 
                     auxCr->solucao = insert(auxCr->solucao, popSrc, popDest, blocos[randBloco].machine);
 
@@ -2846,10 +2847,9 @@ Cromossomo *BILS_N7(Cromossomo *ind, int tamGenes, float percCandN){
                     }else{
                         liberarCromossomo(auxCr);
                     }
-                }else{
-                    liberarCromossomo(auxCr);
+
+                    auxCr = NULL;
                 }
-                auxCr = NULL;
             }
             tentativas = 0;
             caminhoCritico[randOpSrc].jobId = -1;
@@ -2957,7 +2957,7 @@ Cromossomo* BILS_N5(Cromossomo *ind, int tamGenes, float percCandN){
     Cromossomo *melhorCr = NULL;
     int melhorMakespan = ind->solucao->maxMakespan;
 
-        int c = 0;
+    int c = 0;
     int tentativas = 0;
     int maxTentativas = numCand * 10;
     while(c < numCand && tentativas < maxTentativas){
@@ -3189,20 +3189,46 @@ Cromossomo* mutacao(Cromossomo *ind, int tamGenes){
 
     Cromossomo *auxCr = NULL;
     int viavel = 0;
-    while(!viavel){
-        int randCC = rand() % ind->solucao->tamCaminhoCritico;
-        int randOpSrc = obterPosicaoNaMaquina(ind->solucao, &ind->solucao->caminhoCritico[randCC]);
-        int m = ind->solucao->caminhoCritico[randCC].machine;
-        int randOpDest = rand() % ind->solucao->machines[m].numTasks;
-        if(randOpDest != randOpSrc){
-            auxCr = clonarCromossomo(ind, tamGenes, 1);
+    int tentativas = 0;
+    int maxTentativas = 50;
 
-            auxCr->solucao = insert(auxCr->solucao, randOpSrc, randOpDest, auxCr->solucao->caminhoCritico[randCC].machine);
+    while(!viavel && tentativas < maxTentativas){
+        tentativas++;
+        int randMut = rand() % 2;
 
-            if(!(viavel = recalcularSolucaoInsert(auxCr, tamGenes))){
-                liberarCromossomo(auxCr);
-                auxCr = NULL;
-                continue;
+        if(randMut == 0){
+            int randCC = rand() % ind->solucao->tamCaminhoCritico;
+            int randOpSrc = obterPosicaoNaMaquina(ind->solucao, &ind->solucao->caminhoCritico[randCC]);
+            int m = ind->solucao->caminhoCritico[randCC].machine;
+            int randOpDest = rand() % ind->solucao->machines[m].numTasks;
+            if(randOpDest != randOpSrc){
+                auxCr = clonarCromossomo(ind, tamGenes, 1);
+
+                auxCr->solucao = insert(auxCr->solucao, randOpSrc, randOpDest, auxCr->solucao->caminhoCritico[randCC].machine);
+
+                int viavelI = recalcularSolucaoInsert(auxCr, tamGenes);
+
+                if(!viavelI){
+                    liberarCromossomo(auxCr);
+                    auxCr = NULL;
+                    continue;
+                }else viavel = viavelI;
+            }
+        }else{
+            int randCC = rand() % ind->solucao->tamCaminhoCritico;
+            int randOpSrc = obterPosicaoNaMaquina(ind->solucao, &ind->solucao->caminhoCritico[randCC]);
+            int m = ind->solucao->caminhoCritico[randCC].machine;
+            int randOpDest = rand() % ind->solucao->machines[m].numTasks;
+            if(randOpDest != randOpSrc){
+                auxCr = clonarCromossomo(ind, tamGenes, 1);
+
+                auxCr->solucao = swap(auxCr->solucao, randOpSrc, randOpDest, auxCr->solucao->caminhoCritico[randCC].machine);
+                int viavelS = recalcularSolucaoInsert(auxCr, tamGenes);
+                if(!viavelS){
+                    liberarCromossomo(auxCr);
+                    auxCr = NULL;
+                    continue;
+                }else viavel = viavelS;
             }
         }
     }
@@ -3210,7 +3236,7 @@ Cromossomo* mutacao(Cromossomo *ind, int tamGenes){
     return (auxCr != NULL) ? auxCr : ind;
 }
 
-Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes, Cromossomo *individuosPop, int tamPop, float percCandN, int movWN, float percCandWN, int flagLB){
+Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes, Cromossomo *individuosPop, int tamPop, float percCandN, int movWN, float percCandWN, int *flagLB){
     if(filhos == NULL || tamGenes <= 0 || tamFilhos <= 0 || individuosPop == NULL || tamPop <= 0 || percCandN < 0.0f || percCandN > 1.0f){
         printf("(buscalocalCromossomo) Erro no cromossomo ou no tamanho do genes\n");
         return NULL;
@@ -3238,12 +3264,15 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
             flagBEN8 = buscaBEN8(&auxFilhos[f], tamGenes, percCandN);
             if(flagBEN8) mudanca = 1;
             if(flagBEN8 == -1){
-                flagLB = 1;
+                *flagLB = 1;
                 ordernarCromossomos(auxFilhos, tamFilhos);
                 return auxFilhos;
             }
         }
-        if(!mudanca) f++;
+        if(!mudanca){
+            resetarRoletaN(auxFilhos);
+            f++;
+        }
     }
 
     ordernarCromossomos(auxFilhos, tamFilhos);
@@ -3251,13 +3280,18 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
 
     Cromossomo *crWEN8 = NULL;
     int r = 0;
+    int tentR = 0;
+    int maxTentR = 5;
     int idxComp = (tamPop - tamFilhos - 1 < 0) ? 0 : tamPop - tamFilhos - 1;
     while(r < tamFilhos){
+        tentR++;
         if(auxFilhos[r].solucao->maxMakespan >= individuosPop[idxComp].solucao->maxMakespan){
             // printf("Busca local EN8 no filho %d: %s\n", r, auxFilhos[r].solucao->maxMakespan < individuosPop[p].solucao->maxMakespan ? "Melhoria encontrada" : "Sem melhoria");
             crWEN8 = clonarCromossomo(&auxFilhos[r], tamGenes, 1);
+            int flagWEN8 = 1;
             for(int wm = 0; wm < movWN; wm++){
-                (buscaWEN8(crWEN8, tamGenes, percCandWN) == -1);
+                flagWEN8 = buscaWEN8(crWEN8, tamGenes, percCandWN);
+                if(flagWEN8 == -1) break;
             }
             int mudanca = 1;
             while(mudanca){
@@ -3274,10 +3308,10 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
                     flagBEN8 = buscaBEN8(crWEN8, tamGenes, percCandN);
                     if(flagBEN8) mBEN8 = 1;
                     if(flagBEN8 == -1){
-                        flagLB = 1;
+                        *flagLB = 1;
                         auxFilhos[0] = *crWEN8;
                         ordernarCromossomos(auxFilhos, tamFilhos);
-                        return crWEN8;
+                        return auxFilhos;
                     }
                 }
 
@@ -3295,13 +3329,19 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
                 continue;
             }
 
+            if(tentR > maxTentR){
+                tentR = 0;
+                r++;
+                continue;
+            }
+
             int moeda = (rand() % 2);
             if(moeda == 1){//cara
                 float randChanceR = (rand() % 100) / 100.0;
                 if(randChanceR < auxFilhos[r].chanceR){
                     continue;
                 }else{
-                    auxFilhos[r].chanceR = (auxFilhos[r].chanceR - 0.05f > 0.4f) ? auxFilhos[r].chanceR - 0.05f : 0.4f;
+                    auxFilhos[r].chanceR = (auxFilhos[r].chanceR - 0.05f > 0.3f) ? auxFilhos[r].chanceR - 0.05f : 0.3f;
                     r++;
                     continue;
                 }
@@ -3310,7 +3350,7 @@ Cromossomo* buscaLocalCromossomo(Cromossomo *filhos, int tamFilhos, int tamGenes
                 if(randChanceR > 1 - auxFilhos[r].chanceR){
                     continue;
                 }else{
-                    auxFilhos[r].chanceR = (auxFilhos[r].chanceR - 0.05f > 0.4f) ? auxFilhos[r].chanceR - 0.05f : 0.4f;
+                    auxFilhos[r].chanceR = (auxFilhos[r].chanceR - 0.05f > 0.3f) ? auxFilhos[r].chanceR - 0.05f : 0.3f;
                     r++;
                     continue;
                 }
@@ -3542,7 +3582,7 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
         }
 
         Cromossomo *oldFilhos = filhos;
-        filhos = buscaLocalCromossomo(oldFilhos, tamFilhos, tamGenes, populacao->individuos, numIndividuos, percCandNA, movWN, percCandWN, flagLB);
+        filhos = buscaLocalCromossomo(oldFilhos, tamFilhos, tamGenes, populacao->individuos, numIndividuos, percCandNA, movWN, percCandWN, &flagLB);
         for(int i = 0; i < tamFilhos; i++){
             liberarConteudoCromossomo(&oldFilhos[i]);
         }
@@ -3617,7 +3657,7 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
                 }
             }
 
-            percCandNA = percCandNA - (percCandNA * 0.2);
+            if(stepN > 0) percCandNA = percCandNA - (percCandNA * 0.2);
             countEstag = 0;
         }
 
