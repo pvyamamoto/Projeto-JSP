@@ -3371,7 +3371,7 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
     
     if(jobs == NULL || numJobs <= 0 || machines == NULL || numMachines <= 0 || numIndividuos <= 1 || numGeracoes <= 0 || chanceDefault <= 0.0 || chanceDefault > 1.0 ||
        percCandidatos <= 0.000f || percCandidatos > 1.0 || percCandN <= 0.0 || percCandN > 1.0 || percRandInd <= 0.0 || percRandInd > 1.0 || chanceMutacao < 0.0 || chanceMutacao > 1.0 ||
-       intensidadeMutacao < 0 || iterMutGlobal > numGeracoes || iterMutGlobal <= 0 || percCandWN <= 0 || percCandWN > 1.0 || movWN <= 0 || percClones <= 0.00 || percClones > 1.0 ||
+       intensidadeMutacao < 0 || iterMutGlobal > numGeracoes || iterMutGlobal <= 0 || percCandWN <= 0 || percCandWN > 1.0 || movWN <= 0 || percClones < 0 || percClones > 1.0 ||
        iterResetClones >= numGeracoes || (iterResetClones != 0 && iterResetClones <= iterMutGlobal) || percClonesReset > percClones || percTorneioSub <= 0.0 ){
             printf("Erro na inicializacao do algoritmo memetico!\n");
             return NULL;
@@ -3581,6 +3581,7 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
             }
         }
 
+        /*-------------------- BUSCA LOCAL --------------------*/
         Cromossomo *oldFilhos = filhos;
         filhos = buscaLocalCromossomo(oldFilhos, tamFilhos, tamGenes, populacao->individuos, numIndividuos, percCandNA, movWN, percCandWN, &flagLB);
         for(int i = 0; i < tamFilhos; i++){
@@ -3657,7 +3658,8 @@ Cromossomo* algoritmoMemetico(Job *jobs, int numJobs, Machine *machines, int num
                 }
             }
 
-            if(stepN > 0) percCandNA = percCandNA - (percCandNA * 0.2);
+            if(stepN != 0 && iterResetClones > 0) percCandNA = percCandNA - (percCandNA * 0.2);
+            else percCandNA = percCandN;
             countEstag = 0;
         }
 
@@ -3808,7 +3810,9 @@ int main (int argc, char *argv[]){
 
     int limiteInferior = (argc > 19) ? (int)strtol(argv[19], NULL, 10) : 0;
 
-    Cromossomo *cromossomo = algoritmoMemetico(jobs, numJobs, machines, numMachines, ind, iter, 0.5, percCand, percCandN, stepN, movWN, percCandWN, percRandInd, chanceMut, intensidadeMut, percMutGlobal, iterMutGlobal, percClones, iterResetClones, percClonesReset, percTorneioSub, limiteInferior);
+    Cromossomo *cromossomo = algoritmoMemetico(jobs, numJobs, machines, numMachines, ind, iter, 0.5, percCand, percCandN, stepN, 
+                                               movWN, percCandWN, percRandInd, chanceMut, intensidadeMut, percMutGlobal, iterMutGlobal, 
+                                               percClones, iterResetClones, percClonesReset, percTorneioSub, limiteInferior);
     Solution *solution = clonarSolution(cromossomo->solucao);
     //printMachines(result, numMachines);
 
