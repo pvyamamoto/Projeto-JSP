@@ -1,5 +1,6 @@
 # Custom
 .vscode/
+.db
 
 # Prerequisites
 *.d

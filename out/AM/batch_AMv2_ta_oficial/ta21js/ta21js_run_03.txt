@@ -1,0 +1,541 @@
+==================== RESUMO DA EXECUCAO ====================
+Instancia: instances\ta\ta21js.txt
+Jobs: 20 | Maquinas: 20 | Total de Tarefas: 400
+Makespan Final: 1725
+Tempo Total de Execucao: 230.340000 segundos
+
+==================== PARAMETROS UTILIZADOS =================
+numIndividuos: 70
+numGeracoes: 800
+chanceDefault: 0.5000
+percCand: 0.8300
+percCandN: 0.2000
+stepN: 0.1250
+movWN: 1
+percCandWN: 0.7000
+percRandInd: 0.5500
+chanceCrossover: 0.9000
+chanceMut: 0.2800
+intensidadeMut: 4
+percMutGlobal: 0.6000
+iterMutGlobal: 190
+percClones: 0.2000
+iterResetClones: 280
+percClonesReset: 0.1850
+percTorneioSub: 0.1000
+limiteInferior: 1642
+
+==================== MELHOR CROMOSSOMO =====================
+chanceR: 0.3000
+Genes (400): [0, 18, 17, 16, 1, 13, 2, 3, 4, 5, 6, 12, 7, 9, 10, 4, 7, 19, 1, 16, 8, 4, 13, 10, 9, 18, 15, 6, 0, 17, 13, 7, 16, 10, 8, 4, 11, 16, 11, 14, 5, 13, 6, 9, 13, 16, 7, 19, 10, 6, 16, 1, 17, 4, 14, 11, 13, 7, 14, 18, 16, 17, 0, 19, 13, 16, 12, 19, 11, 14, 15, 18, 14, 19, 5, 1, 17, 7, 13, 9, 4, 14, 14, 19, 8, 15, 2, 12, 14, 17, 4, 16, 17, 19, 7, 8, 1, 13, 4, 13, 5, 18, 13, 7, 0, 9, 14, 11, 17, 4, 9, 12, 5, 6, 9, 2, 8, 17, 18, 7, 1, 11, 10, 9, 19, 14, 8, 18, 2, 8, 5, 17, 12, 9, 1, 4, 11, 3, 5, 7, 0, 12, 16, 10, 14, 15, 11, 13, 9, 8, 8, 5, 2, 12, 7, 14, 2, 5, 12, 0, 10, 11, 8, 18, 14, 8, 9, 18, 3, 15, 13, 1, 1, 9, 4, 2, 11, 5, 10, 7, 15, 5, 8, 0, 1, 13, 14, 6, 7, 8, 13, 14, 10, 3, 16, 6, 4, 14, 18, 11, 15, 4, 1, 10, 5, 19, 18, 12, 5, 2, 19, 0, 7, 10, 9, 6, 4, 17, 17, 3, 11, 14, 16, 13, 1, 16, 5, 19, 18, 15, 12, 11, 17, 2, 0, 16, 18, 7, 6, 8, 3, 16, 12, 18, 14, 0, 0, 5, 15, 16, 4, 15, 5, 1, 6, 3, 19, 16, 11, 13, 8, 10, 5, 17, 19, 3, 11, 18, 1, 14, 0, 12, 6, 9, 15, 8, 11, 7, 15, 6, 0, 4, 11, 5, 2, 19, 3, 19, 10, 15, 0, 11, 6, 13, 18, 10, 17, 2, 14, 3, 1, 15, 0, 15, 18, 12, 4, 1, 8, 19, 17, 3, 9, 13, 13, 16, 2, 1, 1, 12, 18, 18, 0, 6, 10, 3, 15, 0, 11, 3, 4, 17, 2, 3, 7, 1, 2, 0, 15, 11, 18, 9, 10, 5, 7, 2, 7, 19, 3, 0, 0, 17, 10, 6, 7, 9, 2, 8, 2, 17, 5, 12, 6, 15, 19, 12, 9, 10, 3, 12, 3, 6, 4, 15, 17, 2, 8, 1, 19, 3, 12, 10, 9, 4, 9, 12, 16, 3, 19, 6, 10, 8, 15, 2, 16, 6, 12, 2, 3, 6]
+
+==================== SOLUCAO ===============================
+Numero de Maquinas: 20
+Maximo Makespan:  1725
+Tempo Ocioso Total das Maquinas:  12202
+Media Tempo de Fluxo dos Jobs:  1588.60
+Machine 0:
+  tempoAtual: 1588
+  Numero de Tarefas: 20
+    Task 0: Machine 0, Duration 94, Job ID 5, Start Time 0, End Time 94, Sequencia: 9
+    Task 1: Machine 0, Duration 42, Job ID 6, Start Time 94, End Time 136, Sequencia: 27
+    Task 0: Machine 0, Duration 63, Job ID 14, Start Time 136, End Time 199, Sequencia: 39
+    Task 3: Machine 0, Duration 8, Job ID 10, Start Time 199, End Time 207, Sequencia: 48
+    Task 3: Machine 0, Duration 98, Job ID 18, Start Time 278, End Time 376, Sequencia: 71
+    Task 6: Machine 0, Duration 93, Job ID 19, Start Time 376, End Time 469, Sequencia: 93
+    Task 6: Machine 0, Duration 83, Job ID 1, Start Time 517, End Time 600, Sequencia: 134
+    Task 4: Machine 0, Duration 22, Job ID 2, Start Time 600, End Time 622, Sequencia: 152
+    Task 9: Machine 0, Duration 7, Job ID 8, Start Time 650, End Time 657, Sequencia: 162
+    Task 12: Machine 0, Duration 83, Job ID 13, Start Time 668, End Time 751, Sequencia: 170
+    Task 11: Machine 0, Duration 20, Job ID 4, Start Time 794, End Time 814, Sequencia: 196
+    Task 6: Machine 0, Duration 94, Job ID 15, Start Time 814, End Time 908, Sequencia: 200
+    Task 16: Machine 0, Duration 81, Job ID 16, Start Time 1015, End Time 1096, Sequencia: 257
+    Task 15: Machine 0, Duration 33, Job ID 11, Start Time 1096, End Time 1129, Sequencia: 276
+    Task 9: Machine 0, Duration 57, Job ID 3, Start Time 1186, End Time 1243, Sequencia: 299
+    Task 16: Machine 0, Duration 15, Job ID 0, Start Time 1321, End Time 1336, Sequencia: 327
+    Task 19: Machine 0, Duration 61, Job ID 7, Start Time 1454, End Time 1515, Sequencia: 354
+    Task 16: Machine 0, Duration 30, Job ID 12, Start Time 1515, End Time 1545, Sequencia: 369
+    Task 19: Machine 0, Duration 20, Job ID 17, Start Time 1545, End Time 1565, Sequencia: 374
+    Task 18: Machine 0, Duration 6, Job ID 9, Start Time 1582, End Time 1588, Sequencia: 382
+Machine 1:
+  tempoAtual: 1598
+  Numero de Tarefas: 20
+    Task 0: Machine 1, Duration 96, Job ID 2, Start Time 0, End Time 96, Sequencia: 6
+    Task 1: Machine 1, Duration 57, Job ID 0, Start Time 96, End Time 153, Sequencia: 28
+    Task 2: Machine 1, Duration 52, Job ID 6, Start Time 153, End Time 205, Sequencia: 42
+    Task 5: Machine 1, Duration 26, Job ID 13, Start Time 215, End Time 241, Sequencia: 56
+    Task 7: Machine 1, Duration 34, Job ID 16, Start Time 248, End Time 282, Sequencia: 65
+    Task 4: Machine 1, Duration 4, Job ID 19, Start Time 282, End Time 286, Sequencia: 73
+    Task 6: Machine 1, Duration 41, Job ID 14, Start Time 317, End Time 358, Sequencia: 82
+    Task 6: Machine 1, Duration 19, Job ID 7, Start Time 376, End Time 395, Sequencia: 94
+    Task 5: Machine 1, Duration 58, Job ID 1, Start Time 459, End Time 517, Sequencia: 120
+    Task 9: Machine 1, Duration 68, Job ID 4, Start Time 517, End Time 585, Sequencia: 135
+    Task 8: Machine 1, Duration 57, Job ID 8, Start Time 593, End Time 650, Sequencia: 150
+    Task 7: Machine 1, Duration 12, Job ID 18, Start Time 650, End Time 662, Sequencia: 163
+    Task 10: Machine 1, Duration 17, Job ID 9, Start Time 662, End Time 679, Sequencia: 166
+    Task 7: Machine 1, Duration 49, Job ID 10, Start Time 731, End Time 780, Sequencia: 178
+    Task 3: Machine 1, Duration 70, Job ID 3, Start Time 780, End Time 850, Sequencia: 193
+    Task 11: Machine 1, Duration 62, Job ID 11, Start Time 868, End Time 930, Sequencia: 220
+    Task 12: Machine 1, Duration 86, Job ID 17, Start Time 930, End Time 1016, Sequencia: 232
+    Task 16: Machine 1, Duration 95, Job ID 5, Start Time 1035, End Time 1130, Sequencia: 262
+    Task 13: Machine 1, Duration 5, Job ID 15, Start Time 1203, End Time 1208, Sequencia: 301
+    Task 18: Machine 1, Duration 7, Job ID 12, Start Time 1591, End Time 1598, Sequencia: 385
+Machine 2:
+  tempoAtual: 1694
+  Numero de Tarefas: 20
+    Task 0: Machine 2, Duration 4, Job ID 4, Start Time 0, End Time 4, Sequencia: 8
+    Task 6: Machine 2, Duration 68, Job ID 13, Start Time 241, End Time 309, Sequencia: 64
+    Task 3: Machine 2, Duration 88, Job ID 9, Start Time 309, End Time 397, Sequencia: 79
+    Task 3: Machine 2, Duration 98, Job ID 0, Start Time 397, End Time 495, Sequencia: 104
+    Task 9: Machine 2, Duration 73, Job ID 7, Start Time 544, End Time 617, Sequencia: 139
+    Task 11: Machine 2, Duration 35, Job ID 14, Start Time 617, End Time 652, Sequencia: 155
+    Task 8: Machine 2, Duration 78, Job ID 1, Start Time 671, End Time 749, Sequencia: 172
+    Task 8: Machine 2, Duration 32, Job ID 10, Start Time 780, End Time 812, Sequencia: 192
+    Task 11: Machine 2, Duration 23, Job ID 5, Start Time 817, End Time 840, Sequencia: 204
+    Task 8: Machine 2, Duration 75, Job ID 12, Start Time 840, End Time 915, Sequencia: 207
+    Task 15: Machine 2, Duration 40, Job ID 16, Start Time 975, End Time 1015, Sequencia: 249
+    Task 6: Machine 2, Duration 31, Job ID 3, Start Time 1015, End Time 1046, Sequencia: 255
+    Task 14: Machine 2, Duration 86, Job ID 19, Start Time 1148, End Time 1234, Sequencia: 287
+    Task 15: Machine 2, Duration 91, Job ID 17, Start Time 1234, End Time 1325, Sequencia: 310
+    Task 18: Machine 2, Duration 50, Job ID 11, Start Time 1325, End Time 1375, Sequencia: 328
+    Task 19: Machine 2, Duration 80, Job ID 18, Start Time 1384, End Time 1464, Sequencia: 340
+    Task 17: Machine 2, Duration 83, Job ID 8, Start Time 1464, End Time 1547, Sequencia: 357
+    Task 17: Machine 2, Duration 82, Job ID 2, Start Time 1547, End Time 1629, Sequencia: 375
+    Task 19: Machine 2, Duration 51, Job ID 15, Start Time 1629, End Time 1680, Sequencia: 392
+    Task 18: Machine 2, Duration 14, Job ID 6, Start Time 1680, End Time 1694, Sequencia: 395
+Machine 3:
+  tempoAtual: 1506
+  Numero de Tarefas: 20
+    Task 1: Machine 3, Duration 75, Job ID 7, Start Time 18, End Time 93, Sequencia: 16
+    Task 1: Machine 3, Duration 81, Job ID 18, Start Time 93, End Time 174, Sequencia: 25
+    Task 2: Machine 3, Duration 66, Job ID 9, Start Time 174, End Time 240, Sequencia: 43
+    Task 2: Machine 3, Duration 11, Job ID 19, Start Time 240, End Time 251, Sequencia: 63
+    Task 1: Machine 3, Duration 90, Job ID 12, Start Time 251, End Time 341, Sequencia: 66
+    Task 1: Machine 3, Duration 66, Job ID 2, Start Time 341, End Time 407, Sequencia: 86
+    Task 4: Machine 3, Duration 60, Job ID 11, Start Time 407, End Time 467, Sequencia: 107
+    Task 4: Machine 3, Duration 91, Job ID 10, Start Time 467, End Time 558, Sequencia: 122
+    Task 7: Machine 3, Duration 3, Job ID 8, Start Time 590, End Time 593, Sequencia: 149
+    Task 7: Machine 3, Duration 27, Job ID 5, Start Time 597, End Time 624, Sequencia: 151
+    Task 12: Machine 3, Duration 39, Job ID 4, Start Time 814, End Time 853, Sequencia: 201
+    Task 11: Machine 3, Duration 28, Job ID 17, Start Time 858, End Time 886, Sequencia: 218
+    Task 12: Machine 3, Duration 48, Job ID 16, Start Time 888, End Time 936, Sequencia: 225
+    Task 8: Machine 3, Duration 20, Job ID 0, Start Time 936, End Time 956, Sequencia: 234
+    Task 17: Machine 3, Duration 97, Job ID 14, Start Time 956, End Time 1053, Sequencia: 244
+    Task 10: Machine 3, Duration 16, Job ID 15, Start Time 1082, End Time 1098, Sequencia: 274
+    Task 11: Machine 3, Duration 65, Job ID 6, Start Time 1098, End Time 1163, Sequencia: 279
+    Task 17: Machine 3, Duration 61, Job ID 13, Start Time 1163, End Time 1224, Sequencia: 293
+    Task 17: Machine 3, Duration 60, Job ID 1, Start Time 1284, End Time 1344, Sequencia: 318
+    Task 14: Machine 3, Duration 79, Job ID 3, Start Time 1427, End Time 1506, Sequencia: 348
+Machine 4:
+  tempoAtual: 1522
+  Numero de Tarefas: 20
+    Task 4: Machine 4, Duration 37, Job ID 13, Start Time 178, End Time 215, Sequencia: 44
+    Task 2: Machine 4, Duration 45, Job ID 14, Start Time 224, End Time 269, Sequencia: 58
+    Task 3: Machine 4, Duration 28, Job ID 11, Start Time 269, End Time 297, Sequencia: 68
+    Task 4: Machine 4, Duration 21, Job ID 17, Start Time 297, End Time 318, Sequencia: 76
+    Task 2: Machine 4, Duration 75, Job ID 12, Start Time 341, End Time 416, Sequencia: 87
+    Task 5: Machine 4, Duration 5, Job ID 9, Start Time 416, End Time 421, Sequencia: 110
+    Task 2: Machine 4, Duration 88, Job ID 2, Start Time 421, End Time 509, Sequencia: 115
+    Task 6: Machine 4, Duration 96, Job ID 18, Start Time 509, End Time 605, Sequencia: 127
+    Task 9: Machine 4, Duration 49, Job ID 19, Start Time 841, End Time 890, Sequencia: 210
+    Task 13: Machine 4, Duration 60, Job ID 5, Start Time 890, End Time 950, Sequencia: 226
+    Task 14: Machine 4, Duration 25, Job ID 16, Start Time 950, End Time 975, Sequencia: 241
+    Task 8: Machine 4, Duration 23, Job ID 15, Start Time 975, End Time 998, Sequencia: 248
+    Task 14: Machine 4, Duration 68, Job ID 4, Start Time 998, End Time 1066, Sequencia: 250
+    Task 10: Machine 4, Duration 31, Job ID 6, Start Time 1066, End Time 1097, Sequencia: 272
+    Task 15: Machine 4, Duration 32, Job ID 7, Start Time 1097, End Time 1129, Sequencia: 277
+    Task 8: Machine 4, Duration 51, Job ID 3, Start Time 1135, End Time 1186, Sequencia: 286
+    Task 14: Machine 4, Duration 47, Job ID 1, Start Time 1186, End Time 1233, Sequencia: 300
+    Task 16: Machine 4, Duration 82, Job ID 8, Start Time 1233, End Time 1315, Sequencia: 308
+    Task 14: Machine 4, Duration 73, Job ID 10, Start Time 1315, End Time 1388, Sequencia: 324
+    Task 19: Machine 4, Duration 94, Job ID 0, Start Time 1428, End Time 1522, Sequencia: 350
+Machine 5:
+  tempoAtual: 1716
+  Numero de Tarefas: 20
+    Task 0: Machine 5, Duration 90, Job ID 10, Start Time 0, End Time 90, Sequencia: 14
+    Task 1: Machine 5, Duration 8, Job ID 9, Start Time 90, End Time 98, Sequencia: 24
+    Task 2: Machine 5, Duration 4, Job ID 16, Start Time 114, End Time 118, Sequencia: 32
+    Task 1: Machine 5, Duration 84, Job ID 11, Start Time 129, End Time 213, Sequencia: 38
+    Task 1: Machine 5, Duration 11, Job ID 14, Start Time 213, End Time 224, Sequencia: 54
+    Task 3: Machine 5, Duration 40, Job ID 17, Start Time 237, End Time 277, Sequencia: 61
+    Task 7: Machine 5, Duration 6, Job ID 4, Start Time 387, End Time 393, Sequencia: 98
+    Task 6: Machine 5, Duration 56, Job ID 5, Start Time 541, End Time 597, Sequencia: 138
+    Task 8: Machine 5, Duration 71, Job ID 18, Start Time 662, End Time 733, Sequencia: 167
+    Task 13: Machine 5, Duration 20, Job ID 13, Start Time 751, End Time 771, Sequencia: 185
+    Task 12: Machine 5, Duration 37, Job ID 7, Start Time 771, End Time 808, Sequencia: 188
+    Task 7: Machine 5, Duration 15, Job ID 15, Start Time 908, End Time 923, Sequencia: 229
+    Task 11: Machine 5, Duration 45, Job ID 0, Start Time 1055, End Time 1100, Sequencia: 270
+    Task 13: Machine 5, Duration 13, Job ID 19, Start Time 1135, End Time 1148, Sequencia: 285
+    Task 10: Machine 5, Duration 94, Job ID 2, Start Time 1174, End Time 1268, Sequencia: 297
+    Task 16: Machine 5, Duration 7, Job ID 1, Start Time 1277, End Time 1284, Sequencia: 317
+    Task 15: Machine 5, Duration 18, Job ID 3, Start Time 1506, End Time 1524, Sequencia: 368
+    Task 16: Machine 5, Duration 87, Job ID 6, Start Time 1529, End Time 1616, Sequencia: 371
+    Task 19: Machine 5, Duration 56, Job ID 8, Start Time 1625, End Time 1681, Sequencia: 391
+    Task 19: Machine 5, Duration 35, Job ID 12, Start Time 1681, End Time 1716, Sequencia: 396
+Machine 6:
+  tempoAtual: 1719
+  Numero de Tarefas: 20
+    Task 0: Machine 6, Duration 64, Job ID 0, Start Time 0, End Time 64, Sequencia: 0
+    Task 1: Machine 6, Duration 96, Job ID 1, Start Time 64, End Time 160, Sequencia: 18
+    Task 9: Machine 6, Duration 24, Job ID 17, Start Time 511, End Time 535, Sequencia: 131
+    Task 6: Machine 6, Duration 89, Job ID 10, Start Time 642, End Time 731, Sequencia: 160
+    Task 11: Machine 6, Duration 24, Job ID 7, Start Time 731, End Time 755, Sequencia: 179
+    Task 13: Machine 6, Duration 12, Job ID 14, Start Time 755, End Time 767, Sequencia: 186
+    Task 12: Machine 6, Duration 96, Job ID 8, Start Time 772, End Time 868, Sequencia: 189
+    Task 11: Machine 6, Duration 12, Job ID 16, Start Time 876, End Time 888, Sequencia: 222
+    Task 10: Machine 6, Duration 7, Job ID 19, Start Time 890, End Time 897, Sequencia: 227
+    Task 12: Machine 6, Duration 97, Job ID 11, Start Time 930, End Time 1027, Sequencia: 231
+    Task 16: Machine 6, Duration 85, Job ID 13, Start Time 1027, End Time 1112, Sequencia: 259
+    Task 17: Machine 6, Duration 99, Job ID 5, Start Time 1130, End Time 1229, Sequencia: 283
+    Task 12: Machine 6, Duration 56, Job ID 12, Start Time 1229, End Time 1285, Sequencia: 305
+    Task 18: Machine 6, Duration 79, Job ID 18, Start Time 1305, End Time 1384, Sequencia: 321
+    Task 15: Machine 6, Duration 69, Job ID 9, Start Time 1384, End Time 1453, Sequencia: 341
+    Task 14: Machine 6, Duration 26, Job ID 6, Start Time 1453, End Time 1479, Sequencia: 353
+    Task 17: Machine 6, Duration 57, Job ID 15, Start Time 1479, End Time 1536, Sequencia: 363
+    Task 18: Machine 6, Duration 30, Job ID 4, Start Time 1536, End Time 1566, Sequencia: 372
+    Task 18: Machine 6, Duration 99, Job ID 3, Start Time 1593, End Time 1692, Sequencia: 387
+    Task 19: Machine 6, Duration 27, Job ID 2, Start Time 1692, End Time 1719, Sequencia: 397
+Machine 7:
+  tempoAtual: 1725
+  Numero de Tarefas: 20
+    Task 0: Machine 7, Duration 72, Job ID 16, Start Time 0, End Time 72, Sequencia: 3
+    Task 4: Machine 7, Duration 50, Job ID 4, Start Time 212, End Time 262, Sequencia: 53
+    Task 5: Machine 7, Duration 68, Job ID 7, Start Time 308, End Time 376, Sequencia: 77
+    Task 3: Machine 7, Duration 96, Job ID 12, Start Time 416, End Time 512, Sequencia: 111
+    Task 8: Machine 7, Duration 60, Job ID 9, Start Time 512, End Time 572, Sequencia: 133
+    Task 7: Machine 7, Duration 67, Job ID 11, Start Time 581, End Time 648, Sequencia: 146
+    Task 6: Machine 7, Duration 62, Job ID 2, Start Time 714, End Time 776, Sequencia: 175
+    Task 14: Machine 7, Duration 22, Job ID 14, Start Time 776, End Time 798, Sequencia: 191
+    Task 10: Machine 7, Duration 64, Job ID 1, Start Time 817, End Time 881, Sequencia: 202
+    Task 15: Machine 7, Duration 20, Job ID 13, Start Time 881, End Time 901, Sequencia: 223
+    Task 14: Machine 7, Duration 13, Job ID 8, Start Time 1032, End Time 1045, Sequencia: 260
+    Task 11: Machine 7, Duration 55, Job ID 15, Start Time 1098, End Time 1153, Sequencia: 278
+    Task 12: Machine 7, Duration 6, Job ID 10, Start Time 1153, End Time 1159, Sequencia: 288
+    Task 13: Machine 7, Duration 9, Job ID 0, Start Time 1159, End Time 1168, Sequencia: 290
+    Task 15: Machine 7, Duration 49, Job ID 18, Start Time 1168, End Time 1217, Sequencia: 294
+    Task 15: Machine 7, Duration 80, Job ID 19, Start Time 1234, End Time 1314, Sequencia: 309
+    Task 13: Machine 7, Duration 78, Job ID 6, Start Time 1314, End Time 1392, Sequencia: 323
+    Task 18: Machine 7, Duration 79, Job ID 5, Start Time 1392, End Time 1471, Sequencia: 343
+    Task 18: Machine 7, Duration 73, Job ID 17, Start Time 1471, End Time 1544, Sequencia: 359
+    Task 19: Machine 7, Duration 33, Job ID 3, Start Time 1692, End Time 1725, Sequencia: 398
+Machine 8:
+  tempoAtual: 1591
+  Numero de Tarefas: 20
+    Task 0: Machine 8, Duration 39, Job ID 1, Start Time 0, End Time 39, Sequencia: 4
+    Task 1: Machine 8, Duration 42, Job ID 16, Start Time 72, End Time 114, Sequencia: 19
+    Task 2: Machine 8, Duration 20, Job ID 7, Start Time 114, End Time 134, Sequencia: 31
+    Task 3: Machine 8, Duration 34, Job ID 13, Start Time 144, End Time 178, Sequencia: 41
+    Task 5: Machine 8, Duration 5, Job ID 14, Start Time 312, End Time 317, Sequencia: 81
+    Task 5: Machine 8, Duration 47, Job ID 19, Start Time 317, End Time 364, Sequencia: 83
+    Task 6: Machine 8, Duration 43, Job ID 17, Start Time 370, End Time 413, Sequencia: 92
+    Task 8: Machine 8, Duration 54, Job ID 4, Start Time 413, End Time 467, Sequencia: 109
+    Task 5: Machine 8, Duration 30, Job ID 5, Start Time 511, End Time 541, Sequencia: 130
+    Task 6: Machine 8, Duration 61, Job ID 6, Start Time 791, End Time 852, Sequencia: 195
+    Task 12: Machine 8, Duration 89, Job ID 9, Start Time 852, End Time 941, Sequencia: 214
+    Task 9: Machine 8, Duration 84, Job ID 15, Start Time 998, End Time 1082, Sequencia: 251
+    Task 15: Machine 8, Duration 87, Job ID 8, Start Time 1082, End Time 1169, Sequencia: 275
+    Task 13: Machine 8, Duration 35, Job ID 10, Start Time 1169, End Time 1204, Sequencia: 295
+    Task 14: Machine 8, Duration 94, Job ID 0, Start Time 1204, End Time 1298, Sequencia: 302
+    Task 17: Machine 8, Duration 7, Job ID 18, Start Time 1298, End Time 1305, Sequencia: 320
+    Task 19: Machine 8, Duration 80, Job ID 11, Start Time 1375, End Time 1455, Sequencia: 339
+    Task 15: Machine 8, Duration 15, Job ID 2, Start Time 1455, End Time 1470, Sequencia: 356
+    Task 16: Machine 8, Duration 51, Job ID 3, Start Time 1524, End Time 1575, Sequencia: 370
+    Task 17: Machine 8, Duration 16, Job ID 12, Start Time 1575, End Time 1591, Sequencia: 380
+Machine 9:
+  tempoAtual: 1535
+  Numero de Tarefas: 20
+    Task 0: Machine 9, Duration 85, Job ID 9, Start Time 0, End Time 85, Sequencia: 13
+    Task 1: Machine 9, Duration 27, Job ID 10, Start Time 90, End Time 117, Sequencia: 23
+    Task 2: Machine 9, Duration 34, Job ID 11, Start Time 213, End Time 247, Sequencia: 55
+    Task 3: Machine 9, Duration 83, Job ID 1, Start Time 295, End Time 378, Sequencia: 75
+    Task 3: Machine 9, Duration 32, Job ID 5, Start Time 388, End Time 420, Sequencia: 100
+    Task 4: Machine 9, Duration 96, Job ID 6, Start Time 420, End Time 516, Sequencia: 113
+    Task 7: Machine 9, Duration 51, Job ID 12, Start Time 624, End Time 675, Sequencia: 158
+    Task 11: Machine 9, Duration 30, Job ID 8, Start Time 742, End Time 772, Sequencia: 182
+    Task 14: Machine 9, Duration 97, Job ID 13, Start Time 772, End Time 869, Sequencia: 190
+    Task 11: Machine 9, Duration 39, Job ID 18, Start Time 899, End Time 938, Sequencia: 228
+    Task 5: Machine 9, Duration 74, Job ID 3, Start Time 941, End Time 1015, Sequencia: 240
+    Task 11: Machine 9, Duration 24, Job ID 19, Start Time 1015, End Time 1039, Sequencia: 256
+    Task 13: Machine 9, Duration 68, Job ID 17, Start Time 1039, End Time 1107, Sequencia: 263
+    Task 15: Machine 9, Duration 73, Job ID 4, Start Time 1107, End Time 1180, Sequencia: 281
+    Task 19: Machine 9, Duration 86, Job ID 14, Start Time 1180, End Time 1266, Sequencia: 298
+    Task 17: Machine 9, Duration 46, Job ID 16, Start Time 1266, End Time 1312, Sequencia: 315
+    Task 15: Machine 9, Duration 9, Job ID 0, Start Time 1312, End Time 1321, Sequencia: 322
+    Task 15: Machine 9, Duration 35, Job ID 15, Start Time 1321, End Time 1356, Sequencia: 326
+    Task 17: Machine 9, Duration 9, Job ID 7, Start Time 1396, End Time 1405, Sequencia: 344
+    Task 16: Machine 9, Duration 65, Job ID 2, Start Time 1470, End Time 1535, Sequencia: 358
+Machine 10:
+  tempoAtual: 1601
+  Numero de Tarefas: 20
+    Task 1: Machine 10, Duration 82, Job ID 4, Start Time 4, End Time 86, Sequencia: 15
+    Task 1: Machine 10, Duration 16, Job ID 13, Start Time 86, End Time 102, Sequencia: 22
+    Task 1: Machine 10, Duration 92, Job ID 17, Start Time 102, End Time 194, Sequencia: 29
+    Task 3: Machine 10, Duration 4, Job ID 7, Start Time 194, End Time 198, Sequencia: 46
+    Task 1: Machine 10, Duration 9, Job ID 19, Start Time 198, End Time 207, Sequencia: 47
+    Task 2: Machine 10, Duration 88, Job ID 1, Start Time 207, End Time 295, Sequencia: 51
+    Task 2: Machine 10, Duration 93, Job ID 5, Start Time 295, End Time 388, Sequencia: 74
+    Task 4: Machine 10, Duration 46, Job ID 18, Start Time 388, End Time 434, Sequencia: 101
+    Task 4: Machine 10, Duration 62, Job ID 8, Start Time 434, End Time 496, Sequencia: 116
+    Task 9: Machine 10, Duration 74, Job ID 14, Start Time 496, End Time 570, Sequencia: 125
+    Task 3: Machine 10, Duration 96, Job ID 15, Start Time 570, End Time 666, Sequencia: 145
+    Task 2: Machine 10, Duration 96, Job ID 3, Start Time 666, End Time 762, Sequencia: 168
+    Task 5: Machine 10, Duration 29, Job ID 6, Start Time 762, End Time 791, Sequencia: 187
+    Task 10: Machine 10, Duration 85, Job ID 16, Start Time 791, End Time 876, Sequencia: 194
+    Task 9: Machine 10, Duration 17, Job ID 12, Start Time 915, End Time 932, Sequencia: 230
+    Task 8: Machine 10, Duration 89, Job ID 2, Start Time 932, End Time 1021, Sequencia: 233
+    Task 14: Machine 10, Duration 31, Job ID 11, Start Time 1047, End Time 1078, Sequencia: 266
+    Task 12: Machine 10, Duration 47, Job ID 0, Start Time 1100, End Time 1147, Sequencia: 280
+    Task 15: Machine 10, Duration 47, Job ID 10, Start Time 1388, End Time 1435, Sequencia: 342
+    Task 19: Machine 10, Duration 13, Job ID 9, Start Time 1588, End Time 1601, Sequencia: 384
+Machine 11:
+  tempoAtual: 1428
+  Numero de Tarefas: 20
+    Task 0: Machine 11, Duration 93, Job ID 6, Start Time 0, End Time 93, Sequencia: 10
+    Task 0: Machine 11, Duration 33, Job ID 15, Start Time 93, End Time 126, Sequencia: 26
+    Task 0: Machine 11, Duration 3, Job ID 11, Start Time 126, End Time 129, Sequencia: 36
+    Task 6: Machine 11, Duration 16, Job ID 16, Start Time 232, End Time 248, Sequencia: 60
+    Task 3: Machine 11, Duration 6, Job ID 8, Start Time 380, End Time 386, Sequencia: 95
+    Task 4: Machine 11, Duration 15, Job ID 9, Start Time 397, End Time 412, Sequencia: 105
+    Task 12: Machine 11, Duration 78, Job ID 14, Start Time 652, End Time 730, Sequencia: 164
+    Task 9: Machine 11, Duration 9, Job ID 5, Start Time 730, End Time 739, Sequencia: 177
+    Task 9: Machine 11, Duration 68, Job ID 1, Start Time 749, End Time 817, Sequencia: 184
+    Task 9: Machine 11, Duration 28, Job ID 10, Start Time 817, End Time 845, Sequencia: 203
+    Task 13: Machine 11, Duration 87, Job ID 7, Start Time 845, End Time 932, Sequencia: 212
+    Task 12: Machine 11, Duration 16, Job ID 18, Start Time 938, End Time 954, Sequencia: 236
+    Task 10: Machine 11, Duration 89, Job ID 12, Start Time 954, End Time 1043, Sequencia: 242
+    Task 12: Machine 11, Duration 92, Job ID 19, Start Time 1043, End Time 1135, Sequencia: 264
+    Task 9: Machine 11, Duration 39, Job ID 2, Start Time 1135, End Time 1174, Sequencia: 284
+    Task 14: Machine 11, Duration 55, Job ID 17, Start Time 1174, End Time 1229, Sequencia: 296
+    Task 16: Machine 11, Duration 23, Job ID 4, Start Time 1229, End Time 1252, Sequencia: 306
+    Task 18: Machine 11, Duration 9, Job ID 13, Start Time 1252, End Time 1261, Sequencia: 313
+    Task 13: Machine 11, Duration 91, Job ID 3, Start Time 1336, End Time 1427, Sequencia: 333
+    Task 18: Machine 11, Duration 1, Job ID 0, Start Time 1427, End Time 1428, Sequencia: 349
+Machine 12:
+  tempoAtual: 1687
+  Numero de Tarefas: 20
+    Task 2: Machine 12, Duration 40, Job ID 4, Start Time 86, End Time 126, Sequencia: 21
+    Task 9: Machine 12, Duration 8, Job ID 13, Start Time 387, End Time 395, Sequencia: 99
+    Task 5: Machine 12, Duration 7, Job ID 8, Start Time 496, End Time 503, Sequencia: 126
+    Task 3: Machine 12, Duration 60, Job ID 2, Start Time 509, End Time 569, Sequencia: 128
+    Task 10: Machine 12, Duration 33, Job ID 14, Start Time 570, End Time 603, Sequencia: 144
+    Task 10: Machine 12, Duration 43, Job ID 7, Start Time 617, End Time 660, Sequencia: 154
+    Task 5: Machine 12, Duration 34, Job ID 15, Start Time 735, End Time 769, Sequencia: 180
+    Task 10: Machine 12, Duration 64, Job ID 18, Start Time 835, End Time 899, Sequencia: 206
+    Task 9: Machine 12, Duration 14, Job ID 0, Start Time 956, End Time 970, Sequencia: 245
+    Task 14: Machine 12, Duration 36, Job ID 5, Start Time 970, End Time 1006, Sequencia: 247
+    Task 13: Machine 12, Duration 20, Job ID 11, Start Time 1027, End Time 1047, Sequencia: 258
+    Task 7: Machine 12, Duration 88, Job ID 3, Start Time 1047, End Time 1135, Sequencia: 265
+    Task 12: Machine 12, Duration 83, Job ID 6, Start Time 1163, End Time 1246, Sequencia: 292
+    Task 14: Machine 12, Duration 88, Job ID 9, Start Time 1246, End Time 1334, Sequencia: 312
+    Task 16: Machine 12, Duration 97, Job ID 17, Start Time 1334, End Time 1431, Sequencia: 331
+    Task 16: Machine 12, Duration 43, Job ID 10, Start Time 1435, End Time 1478, Sequencia: 352
+    Task 14: Machine 12, Duration 18, Job ID 12, Start Time 1478, End Time 1496, Sequencia: 361
+    Task 17: Machine 12, Duration 75, Job ID 19, Start Time 1496, End Time 1571, Sequencia: 364
+    Task 19: Machine 12, Duration 91, Job ID 1, Start Time 1571, End Time 1662, Sequencia: 377
+    Task 19: Machine 12, Duration 25, Job ID 16, Start Time 1662, End Time 1687, Sequencia: 394
+Machine 13:
+  tempoAtual: 1724
+  Numero de Tarefas: 20
+    Task 0: Machine 13, Duration 57, Job ID 13, Start Time 0, End Time 57, Sequencia: 5
+    Task 0: Machine 13, Duration 71, Job ID 19, Start Time 57, End Time 128, Sequencia: 17
+    Task 3: Machine 13, Duration 62, Job ID 16, Start Time 128, End Time 190, Sequencia: 37
+    Task 8: Machine 13, Duration 60, Job ID 17, Start Time 451, End Time 511, Sequencia: 117
+    Task 5: Machine 13, Duration 28, Job ID 12, Start Time 556, End Time 584, Sequencia: 141
+    Task 9: Machine 13, Duration 41, Job ID 9, Start Time 584, End Time 625, Sequencia: 148
+    Task 5: Machine 13, Duration 87, Job ID 0, Start Time 625, End Time 712, Sequencia: 159
+    Task 10: Machine 13, Duration 82, Job ID 4, Start Time 712, End Time 794, Sequencia: 174
+    Task 10: Machine 13, Duration 65, Job ID 11, Start Time 803, End Time 868, Sequencia: 199
+    Task 16: Machine 13, Duration 8, Job ID 14, Start Time 868, End Time 876, Sequencia: 221
+    Task 11: Machine 13, Duration 97, Job ID 1, Start Time 881, End Time 978, Sequencia: 224
+    Task 15: Machine 13, Duration 29, Job ID 5, Start Time 1006, End Time 1035, Sequencia: 252
+    Task 14: Machine 13, Duration 99, Job ID 18, Start Time 1051, End Time 1150, Sequencia: 267
+    Task 12: Machine 13, Duration 50, Job ID 15, Start Time 1153, End Time 1203, Sequencia: 289
+    Task 10: Machine 13, Duration 78, Job ID 3, Start Time 1243, End Time 1321, Sequencia: 311
+    Task 12: Machine 13, Duration 10, Job ID 2, Start Time 1334, End Time 1344, Sequencia: 332
+    Task 16: Machine 13, Duration 52, Job ID 7, Start Time 1344, End Time 1396, Sequencia: 334
+    Task 18: Machine 13, Duration 78, Job ID 8, Start Time 1547, End Time 1625, Sequencia: 376
+    Task 19: Machine 13, Duration 51, Job ID 10, Start Time 1625, End Time 1676, Sequencia: 390
+    Task 19: Machine 13, Duration 30, Job ID 6, Start Time 1694, End Time 1724, Sequencia: 399
+Machine 14:
+  tempoAtual: 1678
+  Numero de Tarefas: 20
+    Task 0: Machine 14, Duration 28, Job ID 18, Start Time 0, End Time 28, Sequencia: 1
+    Task 3: Machine 14, Duration 8, Job ID 19, Start Time 251, End Time 259, Sequencia: 67
+    Task 4: Machine 14, Duration 33, Job ID 14, Start Time 279, End Time 312, Sequencia: 72
+    Task 5: Machine 14, Duration 54, Job ID 4, Start Time 312, End Time 366, Sequencia: 80
+    Task 5: Machine 14, Duration 4, Job ID 17, Start Time 366, End Time 370, Sequencia: 89
+    Task 8: Machine 14, Duration 8, Job ID 16, Start Time 370, End Time 378, Sequencia: 91
+    Task 8: Machine 14, Duration 5, Job ID 13, Start Time 382, End Time 387, Sequencia: 97
+    Task 7: Machine 14, Duration 54, Job ID 7, Start Time 395, End Time 449, Sequencia: 103
+    Task 7: Machine 14, Duration 30, Job ID 9, Start Time 480, End Time 510, Sequencia: 123
+    Task 6: Machine 14, Duration 80, Job ID 8, Start Time 510, End Time 590, Sequencia: 129
+    Task 5: Machine 14, Duration 92, Job ID 2, Start Time 622, End Time 714, Sequencia: 156
+    Task 12: Machine 14, Duration 21, Job ID 5, Start Time 840, End Time 861, Sequencia: 208
+    Task 10: Machine 14, Duration 85, Job ID 0, Start Time 970, End Time 1055, Sequencia: 246
+    Task 11: Machine 14, Duration 59, Job ID 12, Start Time 1055, End Time 1114, Sequencia: 271
+    Task 16: Machine 14, Duration 33, Job ID 11, Start Time 1129, End Time 1162, Sequencia: 282
+    Task 15: Machine 14, Duration 44, Job ID 1, Start Time 1233, End Time 1277, Sequencia: 307
+    Task 12: Machine 14, Duration 7, Job ID 3, Start Time 1329, End Time 1336, Sequencia: 329
+    Task 18: Machine 14, Duration 11, Job ID 15, Start Time 1536, End Time 1547, Sequencia: 373
+    Task 18: Machine 14, Duration 8, Job ID 10, Start Time 1575, End Time 1583, Sequencia: 381
+    Task 17: Machine 14, Duration 62, Job ID 6, Start Time 1616, End Time 1678, Sequencia: 389
+Machine 15:
+  tempoAtual: 1606
+  Numero de Tarefas: 20
+    Task 0: Machine 15, Duration 48, Job ID 12, Start Time 0, End Time 48, Sequencia: 11
+    Task 3: Machine 15, Duration 86, Job ID 4, Start Time 126, End Time 212, Sequencia: 35
+    Task 2: Machine 15, Duration 25, Job ID 17, Start Time 212, End Time 237, Sequencia: 52
+    Task 2: Machine 15, Duration 81, Job ID 0, Start Time 237, End Time 318, Sequencia: 62
+    Task 2: Machine 15, Duration 62, Job ID 8, Start Time 318, End Time 380, Sequencia: 84
+    Task 8: Machine 15, Duration 9, Job ID 14, Start Time 405, End Time 414, Sequencia: 106
+    Task 5: Machine 15, Duration 69, Job ID 11, Start Time 467, End Time 536, Sequencia: 121
+    Task 1: Machine 15, Duration 92, Job ID 3, Start Time 536, End Time 628, Sequencia: 137
+    Task 4: Machine 15, Duration 69, Job ID 15, Start Time 666, End Time 735, Sequencia: 169
+    Task 10: Machine 15, Duration 78, Job ID 5, Start Time 739, End Time 817, Sequencia: 181
+    Task 10: Machine 15, Duration 90, Job ID 10, Start Time 845, End Time 935, Sequencia: 213
+    Task 13: Machine 15, Duration 5, Job ID 16, Start Time 936, End Time 941, Sequencia: 235
+    Task 13: Machine 15, Duration 97, Job ID 18, Start Time 954, End Time 1051, Sequencia: 243
+    Task 13: Machine 15, Duration 25, Job ID 1, Start Time 1051, End Time 1076, Sequencia: 268
+    Task 13: Machine 15, Duration 78, Job ID 9, Start Time 1076, End Time 1154, Sequencia: 273
+    Task 19: Machine 15, Duration 36, Job ID 13, Start Time 1261, End Time 1297, Sequencia: 314
+    Task 13: Machine 15, Duration 53, Job ID 2, Start Time 1344, End Time 1397, Sequencia: 336
+    Task 18: Machine 15, Duration 49, Job ID 7, Start Time 1405, End Time 1454, Sequencia: 346
+    Task 15: Machine 15, Duration 50, Job ID 6, Start Time 1479, End Time 1529, Sequencia: 362
+    Task 18: Machine 15, Duration 35, Job ID 19, Start Time 1571, End Time 1606, Sequencia: 378
+Machine 16:
+  tempoAtual: 1513
+  Numero de Tarefas: 20
+    Task 0: Machine 16, Duration 18, Job ID 7, Start Time 0, End Time 18, Sequencia: 12
+    Task 2: Machine 16, Duration 42, Job ID 13, Start Time 102, End Time 144, Sequencia: 30
+    Task 1: Machine 16, Duration 58, Job ID 5, Start Time 144, End Time 202, Sequencia: 40
+    Task 5: Machine 16, Duration 27, Job ID 16, Start Time 205, End Time 232, Sequencia: 50
+    Task 2: Machine 16, Duration 46, Job ID 18, Start Time 232, End Time 278, Sequencia: 59
+    Task 1: Machine 16, Duration 60, Job ID 15, Start Time 278, End Time 338, Sequencia: 70
+    Task 7: Machine 16, Duration 47, Job ID 14, Start Time 358, End Time 405, Sequencia: 88
+    Task 6: Machine 16, Duration 59, Job ID 9, Start Time 421, End Time 480, Sequencia: 114
+    Task 7: Machine 16, Duration 82, Job ID 19, Start Time 480, End Time 562, Sequencia: 124
+    Task 5: Machine 16, Duration 80, Job ID 10, Start Time 562, End Time 642, Sequencia: 143
+    Task 10: Machine 16, Duration 85, Job ID 8, Start Time 657, End Time 742, Sequencia: 165
+    Task 6: Machine 16, Duration 93, Job ID 0, Start Time 742, End Time 835, Sequencia: 183
+    Task 13: Machine 16, Duration 35, Job ID 4, Start Time 853, End Time 888, Sequencia: 216
+    Task 9: Machine 16, Duration 16, Job ID 6, Start Time 1010, End Time 1026, Sequencia: 254
+    Task 17: Machine 16, Duration 77, Job ID 11, Start Time 1162, End Time 1239, Sequencia: 291
+    Task 11: Machine 16, Duration 8, Job ID 3, Start Time 1321, End Time 1329, Sequencia: 325
+    Task 18: Machine 16, Duration 42, Job ID 1, Start Time 1344, End Time 1386, Sequencia: 335
+    Task 14: Machine 16, Duration 26, Job ID 2, Start Time 1397, End Time 1423, Sequencia: 345
+    Task 17: Machine 16, Duration 19, Job ID 17, Start Time 1431, End Time 1450, Sequencia: 351
+    Task 15: Machine 16, Duration 17, Job ID 12, Start Time 1496, End Time 1513, Sequencia: 365
+Machine 17:
+  tempoAtual: 1670
+  Numero de Tarefas: 20
+    Task 0: Machine 17, Duration 83, Job ID 17, Start Time 0, End Time 83, Sequencia: 2
+    Task 0: Machine 17, Duration 35, Job ID 8, Start Time 83, End Time 118, Sequencia: 20
+    Task 2: Machine 17, Duration 21, Job ID 15, Start Time 338, End Time 359, Sequencia: 85
+    Task 6: Machine 17, Duration 21, Job ID 4, Start Time 366, End Time 387, Sequencia: 90
+    Task 4: Machine 17, Duration 91, Job ID 5, Start Time 420, End Time 511, Sequencia: 112
+    Task 6: Machine 17, Duration 45, Job ID 11, Start Time 536, End Time 581, Sequencia: 136
+    Task 11: Machine 17, Duration 87, Job ID 13, Start Time 581, End Time 668, Sequencia: 147
+    Task 7: Machine 17, Duration 3, Job ID 1, Start Time 668, End Time 671, Sequencia: 171
+    Task 7: Machine 17, Duration 88, Job ID 6, Start Time 852, End Time 940, Sequencia: 215
+    Task 14: Machine 17, Duration 66, Job ID 7, Start Time 940, End Time 1006, Sequencia: 237
+    Task 18: Machine 17, Duration 10, Job ID 14, Start Time 1053, End Time 1063, Sequencia: 269
+    Task 16: Machine 17, Duration 75, Job ID 18, Start Time 1217, End Time 1292, Sequencia: 304
+    Task 13: Machine 17, Duration 63, Job ID 12, Start Time 1292, End Time 1355, Sequencia: 319
+    Task 17: Machine 17, Duration 66, Job ID 0, Start Time 1355, End Time 1421, Sequencia: 337
+    Task 16: Machine 17, Duration 34, Job ID 19, Start Time 1421, End Time 1455, Sequencia: 347
+    Task 16: Machine 17, Duration 45, Job ID 9, Start Time 1455, End Time 1500, Sequencia: 355
+    Task 17: Machine 17, Duration 75, Job ID 10, Start Time 1500, End Time 1575, Sequencia: 367
+    Task 17: Machine 17, Duration 18, Job ID 3, Start Time 1575, End Time 1593, Sequencia: 379
+    Task 18: Machine 17, Duration 67, Job ID 16, Start Time 1593, End Time 1660, Sequencia: 386
+    Task 18: Machine 17, Duration 10, Job ID 2, Start Time 1660, End Time 1670, Sequencia: 393
+Machine 18:
+  tempoAtual: 1635
+  Numero de Tarefas: 20
+    Task 0: Machine 18, Duration 93, Job ID 3, Start Time 0, End Time 93, Sequencia: 7
+    Task 2: Machine 18, Duration 1, Job ID 10, Start Time 117, End Time 118, Sequencia: 33
+    Task 1: Machine 18, Duration 99, Job ID 8, Start Time 118, End Time 217, Sequencia: 34
+    Task 4: Machine 18, Duration 91, Job ID 7, Start Time 217, End Time 308, Sequencia: 57
+    Task 10: Machine 18, Duration 12, Job ID 13, Start Time 395, End Time 407, Sequencia: 102
+    Task 7: Machine 18, Duration 38, Job ID 17, Start Time 413, End Time 451, Sequencia: 108
+    Task 5: Machine 18, Duration 29, Job ID 18, Start Time 451, End Time 480, Sequencia: 118
+    Task 4: Machine 18, Duration 44, Job ID 12, Start Time 512, End Time 556, Sequencia: 132
+    Task 9: Machine 18, Duration 50, Job ID 16, Start Time 556, End Time 606, Sequencia: 142
+    Task 8: Machine 18, Duration 58, Job ID 11, Start Time 648, End Time 706, Sequencia: 161
+    Task 11: Machine 18, Duration 66, Job ID 9, Start Time 706, End Time 772, Sequencia: 173
+    Task 15: Machine 18, Duration 44, Job ID 14, Start Time 798, End Time 842, Sequencia: 197
+    Task 7: Machine 18, Duration 62, Job ID 0, Start Time 842, End Time 904, Sequencia: 211
+    Task 8: Machine 18, Duration 70, Job ID 6, Start Time 940, End Time 1010, Sequencia: 238
+    Task 12: Machine 18, Duration 33, Job ID 1, Start Time 1010, End Time 1043, Sequencia: 253
+    Task 14: Machine 18, Duration 59, Job ID 15, Start Time 1208, End Time 1267, Sequencia: 303
+    Task 11: Machine 18, Duration 66, Job ID 2, Start Time 1268, End Time 1334, Sequencia: 316
+    Task 17: Machine 18, Duration 30, Job ID 4, Start Time 1334, End Time 1364, Sequencia: 330
+    Task 19: Machine 18, Duration 76, Job ID 5, Start Time 1471, End Time 1547, Sequencia: 360
+    Task 19: Machine 18, Duration 29, Job ID 19, Start Time 1606, End Time 1635, Sequencia: 388
+Machine 19:
+  tempoAtual: 1635
+  Numero de Tarefas: 20
+    Task 4: Machine 19, Duration 15, Job ID 16, Start Time 190, End Time 205, Sequencia: 45
+    Task 3: Machine 19, Duration 42, Job ID 6, Start Time 205, End Time 247, Sequencia: 49
+    Task 3: Machine 19, Duration 10, Job ID 14, Start Time 269, End Time 279, Sequencia: 69
+    Task 7: Machine 19, Duration 73, Job ID 13, Start Time 309, End Time 382, Sequencia: 78
+    Task 4: Machine 19, Duration 77, Job ID 1, Start Time 382, End Time 459, Sequencia: 96
+    Task 8: Machine 19, Duration 85, Job ID 7, Start Time 459, End Time 544, Sequencia: 119
+    Task 4: Machine 19, Duration 59, Job ID 0, Start Time 544, End Time 603, Sequencia: 140
+    Task 6: Machine 19, Duration 21, Job ID 12, Start Time 603, End Time 624, Sequencia: 153
+    Task 8: Machine 19, Duration 92, Job ID 5, Start Time 624, End Time 716, Sequencia: 157
+    Task 9: Machine 19, Duration 87, Job ID 11, Start Time 716, End Time 803, Sequencia: 176
+    Task 9: Machine 19, Duration 32, Job ID 18, Start Time 803, End Time 835, Sequencia: 198
+    Task 8: Machine 19, Duration 6, Job ID 19, Start Time 835, End Time 841, Sequencia: 205
+    Task 7: Machine 19, Duration 14, Job ID 2, Start Time 841, End Time 855, Sequencia: 209
+    Task 10: Machine 19, Duration 3, Job ID 17, Start Time 855, End Time 858, Sequencia: 217
+    Task 4: Machine 19, Duration 83, Job ID 3, Start Time 858, End Time 941, Sequencia: 219
+    Task 13: Machine 19, Duration 91, Job ID 8, Start Time 941, End Time 1032, Sequencia: 239
+    Task 11: Machine 19, Duration 93, Job ID 10, Start Time 1032, End Time 1125, Sequencia: 261
+    Task 16: Machine 19, Duration 12, Job ID 15, Start Time 1356, End Time 1368, Sequencia: 338
+    Task 17: Machine 19, Duration 82, Job ID 9, Start Time 1500, End Time 1582, Sequencia: 366
+    Task 19: Machine 19, Duration 53, Job ID 4, Start Time 1582, End Time 1635, Sequencia: 383
+
+==================== CAMINHO CRITICO =======================
+
+==================== CAMINHO CRITICO ====================
+Total de tarefas no caminho critico: 36
+  [01] Job  4 | Op  0 | Maq  2 | Dur:  4 | Start:   0 | End:   4
+  [02] Job  4 | Op  1 | Maq 10 | Dur: 82 | Start:   4 | End:  86
+  [03] Job 13 | Op  1 | Maq 10 | Dur: 16 | Start:  86 | End: 102
+  [04] Job 13 | Op  2 | Maq 16 | Dur: 42 | Start: 102 | End: 144
+  [05] Job 13 | Op  3 | Maq  8 | Dur: 34 | Start: 144 | End: 178
+  [06] Job 13 | Op  4 | Maq  4 | Dur: 37 | Start: 178 | End: 215
+  [07] Job 13 | Op  5 | Maq  1 | Dur: 26 | Start: 215 | End: 241
+  [08] Job 13 | Op  6 | Maq  2 | Dur: 68 | Start: 241 | End: 309
+  [09] Job 13 | Op  7 | Maq 19 | Dur: 73 | Start: 309 | End: 382
+  [10] Job  1 | Op  4 | Maq 19 | Dur: 77 | Start: 382 | End: 459
+  [11] Job  7 | Op  8 | Maq 19 | Dur: 85 | Start: 459 | End: 544
+  [12] Job  0 | Op  4 | Maq 19 | Dur: 59 | Start: 544 | End: 603
+  [13] Job 12 | Op  6 | Maq 19 | Dur: 21 | Start: 603 | End: 624
+  [14] Job  5 | Op  8 | Maq 19 | Dur: 92 | Start: 624 | End: 716
+  [15] Job 11 | Op  9 | Maq 19 | Dur: 87 | Start: 716 | End: 803
+  [16] Job 18 | Op  9 | Maq 19 | Dur: 32 | Start: 803 | End: 835
+  [17] Job 19 | Op  8 | Maq 19 | Dur:  6 | Start: 835 | End: 841
+  [18] Job 19 | Op  9 | Maq  4 | Dur: 49 | Start: 841 | End: 890
+  [19] Job  5 | Op 13 | Maq  4 | Dur: 60 | Start: 890 | End: 950
+  [20] Job 16 | Op 14 | Maq  4 | Dur: 25 | Start: 950 | End: 975
+  [21] Job 15 | Op  8 | Maq  4 | Dur: 23 | Start: 975 | End: 998
+  [22] Job 15 | Op  9 | Maq  8 | Dur: 84 | Start: 998 | End: 1082
+  [23] Job 15 | Op 10 | Maq  3 | Dur: 16 | Start: 1082 | End: 1098
+  [24] Job 15 | Op 11 | Maq  7 | Dur: 55 | Start: 1098 | End: 1153
+  [25] Job 10 | Op 12 | Maq  7 | Dur:  6 | Start: 1153 | End: 1159
+  [26] Job  0 | Op 13 | Maq  7 | Dur:  9 | Start: 1159 | End: 1168
+  [27] Job 18 | Op 15 | Maq  7 | Dur: 49 | Start: 1168 | End: 1217
+  [28] Job 18 | Op 16 | Maq 17 | Dur: 75 | Start: 1217 | End: 1292
+  [29] Job 12 | Op 13 | Maq 17 | Dur: 63 | Start: 1292 | End: 1355
+  [30] Job  0 | Op 17 | Maq 17 | Dur: 66 | Start: 1355 | End: 1421
+  [31] Job 19 | Op 16 | Maq 17 | Dur: 34 | Start: 1421 | End: 1455
+  [32] Job  9 | Op 16 | Maq 17 | Dur: 45 | Start: 1455 | End: 1500
+  [33] Job 10 | Op 17 | Maq 17 | Dur: 75 | Start: 1500 | End: 1575
+  [34] Job  3 | Op 17 | Maq 17 | Dur: 18 | Start: 1575 | End: 1593
+  [35] Job  3 | Op 18 | Maq  6 | Dur: 99 | Start: 1593 | End: 1692
+  [36] Job  3 | Op 19 | Maq  7 | Dur: 33 | Start: 1692 | End: 1725
+Duracao acumulada das tarefas: 1725 | Makespan: 1725
+Status: Caminho critico sem folgas (Valido!)
+=========================================================
+

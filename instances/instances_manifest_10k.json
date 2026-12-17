@@ -1,0 +1,1948 @@
+{
+  "time_limits": {
+    "trivial": 10,
+    "easy": 30,
+    "medium": 90,
+    "hard": 240,
+    "closed": 300,
+    "open": 300
+  },
+  "instances": [
+    {
+      "name": "abz5",
+      "path": "instances/abz/abz5.txt",
+      "difficulty": "trivial",
+      "bks": 1234,
+      "lb": 1234,
+      "split": "train"
+    },
+    {
+      "name": "abz6",
+      "path": "instances/abz/abz6.txt",
+      "difficulty": "trivial",
+      "bks": 943,
+      "lb": 943,
+      "split": "validation"
+    },
+    {
+      "name": "abz7",
+      "path": "instances/abz/abz7.txt",
+      "difficulty": "medium",
+      "bks": 656,
+      "lb": 656,
+      "split": "train"
+    },
+    {
+      "name": "abz8",
+      "path": "instances/abz/abz8.txt",
+      "difficulty": "hard",
+      "bks": 665,
+      "lb": 665,
+      "split": "validation"
+    },
+    {
+      "name": "abz9",
+      "path": "instances/abz/abz9.txt",
+      "difficulty": "easy",
+      "bks": 678,
+      "lb": 678,
+      "split": "validation"
+    },
+    {
+      "name": "ft06",
+      "path": "instances/ft/ft06.txt",
+      "difficulty": "trivial",
+      "bks": 55,
+      "lb": 55,
+      "split": "train"
+    },
+    {
+      "name": "ft10",
+      "path": "instances/ft/ft10.txt",
+      "difficulty": "easy",
+      "bks": 930,
+      "lb": 930,
+      "split": "validation"
+    },
+    {
+      "name": "ft20",
+      "path": "instances/ft/ft20.txt",
+      "difficulty": "trivial",
+      "bks": 1165,
+      "lb": 1165,
+      "split": "validation"
+    },
+    {
+      "name": "la01",
+      "path": "instances/la/la01.txt",
+      "difficulty": "easy",
+      "bks": 666,
+      "lb": 666,
+      "split": "train"
+    },
+    {
+      "name": "la02",
+      "path": "instances/la/la02.txt",
+      "difficulty": "trivial",
+      "bks": 655,
+      "lb": 655,
+      "split": "validation"
+    },
+    {
+      "name": "la03",
+      "path": "instances/la/la03.txt",
+      "difficulty": "trivial",
+      "bks": 597,
+      "lb": 597,
+      "split": "validation"
+    },
+    {
+      "name": "la04",
+      "path": "instances/la/la04.txt",
+      "difficulty": "trivial",
+      "bks": 590,
+      "lb": 590,
+      "split": "validation"
+    },
+    {
+      "name": "la05",
+      "path": "instances/la/la05.txt",
+      "difficulty": "trivial",
+      "bks": 593,
+      "lb": 593,
+      "split": "validation"
+    },
+    {
+      "name": "la06",
+      "path": "instances/la/la06.txt",
+      "difficulty": "trivial",
+      "bks": 926,
+      "lb": 926,
+      "split": "validation"
+    },
+    {
+      "name": "la07",
+      "path": "instances/la/la07.txt",
+      "difficulty": "trivial",
+      "bks": 890,
+      "lb": 890,
+      "split": "validation"
+    },
+    {
+      "name": "la08",
+      "path": "instances/la/la08.txt",
+      "difficulty": "trivial",
+      "bks": 863,
+      "lb": 863,
+      "split": "validation"
+    },
+    {
+      "name": "la09",
+      "path": "instances/la/la09.txt",
+      "difficulty": "trivial",
+      "bks": 951,
+      "lb": 951,
+      "split": "validation"
+    },
+    {
+      "name": "la10",
+      "path": "instances/la/la10.txt",
+      "difficulty": "trivial",
+      "bks": 958,
+      "lb": 958,
+      "split": "validation"
+    },
+    {
+      "name": "la11",
+      "path": "instances/la/la11.txt",
+      "difficulty": "trivial",
+      "bks": 1222,
+      "lb": 1222,
+      "split": "validation"
+    },
+    {
+      "name": "la12",
+      "path": "instances/la/la12.txt",
+      "difficulty": "trivial",
+      "bks": 1039,
+      "lb": 1039,
+      "split": "validation"
+    },
+    {
+      "name": "la13",
+      "path": "instances/la/la13.txt",
+      "difficulty": "trivial",
+      "bks": 1150,
+      "lb": 1150,
+      "split": "validation"
+    },
+    {
+      "name": "la14",
+      "path": "instances/la/la14.txt",
+      "difficulty": "trivial",
+      "bks": 1292,
+      "lb": 1292,
+      "split": "validation"
+    },
+    {
+      "name": "la15",
+      "path": "instances/la/la15.txt",
+      "difficulty": "trivial",
+      "bks": 1207,
+      "lb": 1207,
+      "split": "validation"
+    },
+    {
+      "name": "la16",
+      "path": "instances/la/la16.txt",
+      "difficulty": "trivial",
+      "bks": 945,
+      "lb": 945,
+      "split": "validation"
+    },
+    {
+      "name": "la17",
+      "path": "instances/la/la17.txt",
+      "difficulty": "trivial",
+      "bks": 784,
+      "lb": 784,
+      "split": "validation"
+    },
+    {
+      "name": "la18",
+      "path": "instances/la/la18.txt",
+      "difficulty": "trivial",
+      "bks": 848,
+      "lb": 848,
+      "split": "validation"
+    },
+    {
+      "name": "la19",
+      "path": "instances/la/la19.txt",
+      "difficulty": "trivial",
+      "bks": 842,
+      "lb": 842,
+      "split": "validation"
+    },
+    {
+      "name": "la20",
+      "path": "instances/la/la20.txt",
+      "difficulty": "trivial",
+      "bks": 902,
+      "lb": 902,
+      "split": "validation"
+    },
+    {
+      "name": "la21",
+      "path": "instances/la/la21.txt",
+      "difficulty": "easy",
+      "bks": 1046,
+      "lb": 1046,
+      "split": "validation"
+    },
+    {
+      "name": "la22",
+      "path": "instances/la/la22.txt",
+      "difficulty": "trivial",
+      "bks": 927,
+      "lb": 927,
+      "split": "validation"
+    },
+    {
+      "name": "la23",
+      "path": "instances/la/la23.txt",
+      "difficulty": "trivial",
+      "bks": 1032,
+      "lb": 1032,
+      "split": "validation"
+    },
+    {
+      "name": "la24",
+      "path": "instances/la/la24.txt",
+      "difficulty": "easy",
+      "bks": 935,
+      "lb": 935,
+      "split": "validation"
+    },
+    {
+      "name": "la25",
+      "path": "instances/la/la25.txt",
+      "difficulty": "easy",
+      "bks": 977,
+      "lb": 977,
+      "split": "validation"
+    },
+    {
+      "name": "la26",
+      "path": "instances/la/la26.txt",
+      "difficulty": "trivial",
+      "bks": 1218,
+      "lb": 1218,
+      "split": "validation"
+    },
+    {
+      "name": "la27",
+      "path": "instances/la/la27.txt",
+      "difficulty": "easy",
+      "bks": 1235,
+      "lb": 1235,
+      "split": "validation"
+    },
+    {
+      "name": "la28",
+      "path": "instances/la/la28.txt",
+      "difficulty": "trivial",
+      "bks": 1216,
+      "lb": 1216,
+      "split": "validation"
+    },
+    {
+      "name": "la29",
+      "path": "instances/la/la29.txt",
+      "difficulty": "hard",
+      "bks": 1152,
+      "lb": 1152,
+      "split": "validation"
+    },
+    {
+      "name": "la30",
+      "path": "instances/la/la30.txt",
+      "difficulty": "trivial",
+      "bks": 1355,
+      "lb": 1355,
+      "split": "validation"
+    },
+    {
+      "name": "la31",
+      "path": "instances/la/la31.txt",
+      "difficulty": "trivial",
+      "bks": 1784,
+      "lb": 1784,
+      "split": "validation"
+    },
+    {
+      "name": "la32",
+      "path": "instances/la/la32.txt",
+      "difficulty": "trivial",
+      "bks": 1850,
+      "lb": 1850,
+      "split": "validation"
+    },
+    {
+      "name": "la33",
+      "path": "instances/la/la33.txt",
+      "difficulty": "trivial",
+      "bks": 1719,
+      "lb": 1719,
+      "split": "validation"
+    },
+    {
+      "name": "la34",
+      "path": "instances/la/la34.txt",
+      "difficulty": "trivial",
+      "bks": 1721,
+      "lb": 1721,
+      "split": "validation"
+    },
+    {
+      "name": "la35",
+      "path": "instances/la/la35.txt",
+      "difficulty": "trivial",
+      "bks": 1888,
+      "lb": 1888,
+      "split": "validation"
+    },
+    {
+      "name": "la36",
+      "path": "instances/la/la36.txt",
+      "difficulty": "easy",
+      "bks": 1268,
+      "lb": 1268,
+      "split": "validation"
+    },
+    {
+      "name": "la37",
+      "path": "instances/la/la37.txt",
+      "difficulty": "easy",
+      "bks": 1397,
+      "lb": 1397,
+      "split": "validation"
+    },
+    {
+      "name": "la38",
+      "path": "instances/la/la38.txt",
+      "difficulty": "medium",
+      "bks": 1196,
+      "lb": 1196,
+      "split": "validation"
+    },
+    {
+      "name": "la39",
+      "path": "instances/la/la39.txt",
+      "difficulty": "easy",
+      "bks": 1233,
+      "lb": 1233,
+      "split": "validation"
+    },
+    {
+      "name": "la40",
+      "path": "instances/la/la40.txt",
+      "difficulty": "medium",
+      "bks": 1222,
+      "lb": 1222,
+      "split": "validation"
+    },
+    {
+      "name": "orb01",
+      "path": "instances/orb/orb01.txt",
+      "difficulty": "easy",
+      "bks": 1059,
+      "lb": 1059,
+      "split": "train"
+    },
+    {
+      "name": "orb02",
+      "path": "instances/orb/orb02.txt",
+      "difficulty": "trivial",
+      "bks": 888,
+      "lb": 888,
+      "split": "validation"
+    },
+    {
+      "name": "orb03",
+      "path": "instances/orb/orb03.txt",
+      "difficulty": "easy",
+      "bks": 1005,
+      "lb": 1005,
+      "split": "validation"
+    },
+    {
+      "name": "orb04",
+      "path": "instances/orb/orb04.txt",
+      "difficulty": "trivial",
+      "bks": 1005,
+      "lb": 1005,
+      "split": "validation"
+    },
+    {
+      "name": "orb05",
+      "path": "instances/orb/orb05.txt",
+      "difficulty": "trivial",
+      "bks": 887,
+      "lb": 887,
+      "split": "validation"
+    },
+    {
+      "name": "orb06",
+      "path": "instances/orb/orb06.txt",
+      "difficulty": "trivial",
+      "bks": 1010,
+      "lb": 1010,
+      "split": "validation"
+    },
+    {
+      "name": "orb07",
+      "path": "instances/orb/orb07.txt",
+      "difficulty": "trivial",
+      "bks": 397,
+      "lb": 397,
+      "split": "validation"
+    },
+    {
+      "name": "orb08",
+      "path": "instances/orb/orb08.txt",
+      "difficulty": "trivial",
+      "bks": 899,
+      "lb": 899,
+      "split": "validation"
+    },
+    {
+      "name": "orb09",
+      "path": "instances/orb/orb09.txt",
+      "difficulty": "trivial",
+      "bks": 934,
+      "lb": 934,
+      "split": "validation"
+    },
+    {
+      "name": "orb10",
+      "path": "instances/orb/orb10.txt",
+      "difficulty": "trivial",
+      "bks": 944,
+      "lb": 944,
+      "split": "validation"
+    },
+    {
+      "name": "swv01",
+      "path": "instances/swv/swv01.txt",
+      "difficulty": "medium",
+      "bks": 1407,
+      "lb": 1407,
+      "split": "validation"
+    },
+    {
+      "name": "swv02",
+      "path": "instances/swv/swv02.txt",
+      "difficulty": "medium",
+      "bks": 1475,
+      "lb": 1475,
+      "split": "validation"
+    },
+    {
+      "name": "swv03",
+      "path": "instances/swv/swv03.txt",
+      "difficulty": "medium",
+      "bks": 1398,
+      "lb": 1398,
+      "split": "validation"
+    },
+    {
+      "name": "swv04",
+      "path": "instances/swv/swv04.txt",
+      "difficulty": "hard",
+      "bks": 1470,
+      "lb": 1470,
+      "split": "validation"
+    },
+    {
+      "name": "swv05",
+      "path": "instances/swv/swv05.txt",
+      "difficulty": "easy",
+      "bks": 1424,
+      "lb": 1424,
+      "split": "validation"
+    },
+    {
+      "name": "swv06",
+      "path": "instances/swv/swv06.txt",
+      "difficulty": "open",
+      "bks": 1678,
+      "lb": 1671,
+      "split": "validation"
+    },
+    {
+      "name": "swv07",
+      "path": "instances/swv/swv07.txt",
+      "difficulty": "open",
+      "bks": 1594,
+      "lb": 1589,
+      "split": "validation"
+    },
+    {
+      "name": "swv08",
+      "path": "instances/swv/swv08.txt",
+      "difficulty": "open",
+      "bks": 1755,
+      "lb": 1751,
+      "split": "validation"
+    },
+    {
+      "name": "swv09",
+      "path": "instances/swv/swv09.txt",
+      "difficulty": "hard",
+      "bks": 1655,
+      "lb": 1655,
+      "split": "train"
+    },
+    {
+      "name": "swv10",
+      "path": "instances/swv/swv10.txt",
+      "difficulty": "hard",
+      "bks": 1743,
+      "lb": 1743,
+      "split": "validation"
+    },
+    {
+      "name": "swv11",
+      "path": "instances/swv/swv11.txt",
+      "difficulty": "easy",
+      "bks": 2983,
+      "lb": 2983,
+      "split": "train"
+    },
+    {
+      "name": "swv12",
+      "path": "instances/swv/swv12.txt",
+      "difficulty": "trivial",
+      "bks": 2979,
+      "lb": 2979,
+      "split": "validation"
+    },
+    {
+      "name": "swv13",
+      "path": "instances/swv/swv13.txt",
+      "difficulty": "trivial",
+      "bks": 3104,
+      "lb": 3104,
+      "split": "validation"
+    },
+    {
+      "name": "swv14",
+      "path": "instances/swv/swv14.txt",
+      "difficulty": "trivial",
+      "bks": 2968,
+      "lb": 2968,
+      "split": "validation"
+    },
+    {
+      "name": "swv15",
+      "path": "instances/swv/swv15.txt",
+      "difficulty": "trivial",
+      "bks": 2885,
+      "lb": 2885,
+      "split": "validation"
+    },
+    {
+      "name": "swv16",
+      "path": "instances/swv/swv16.txt",
+      "difficulty": "trivial",
+      "bks": 2924,
+      "lb": 2924,
+      "split": "validation"
+    },
+    {
+      "name": "swv17",
+      "path": "instances/swv/swv17.txt",
+      "difficulty": "trivial",
+      "bks": 2794,
+      "lb": 2794,
+      "split": "validation"
+    },
+    {
+      "name": "swv18",
+      "path": "instances/swv/swv18.txt",
+      "difficulty": "trivial",
+      "bks": 2852,
+      "lb": 2852,
+      "split": "validation"
+    },
+    {
+      "name": "swv19",
+      "path": "instances/swv/swv19.txt",
+      "difficulty": "trivial",
+      "bks": 2843,
+      "lb": 2843,
+      "split": "validation"
+    },
+    {
+      "name": "swv20",
+      "path": "instances/swv/swv20.txt",
+      "difficulty": "trivial",
+      "bks": 2823,
+      "lb": 2823,
+      "split": "validation"
+    },
+    {
+      "name": "yn1",
+      "path": "instances/yn/yn1.txt",
+      "difficulty": "hard",
+      "bks": 884,
+      "lb": 884,
+      "split": "train"
+    },
+    {
+      "name": "yn2",
+      "path": "instances/yn/yn2.txt",
+      "difficulty": "hard",
+      "bks": 904,
+      "lb": 904,
+      "split": "validation"
+    },
+    {
+      "name": "yn3",
+      "path": "instances/yn/yn3.txt",
+      "difficulty": "hard",
+      "bks": 892,
+      "lb": 892,
+      "split": "validation"
+    },
+    {
+      "name": "yn4",
+      "path": "instances/yn/yn4.txt",
+      "difficulty": "hard",
+      "bks": 968,
+      "lb": 968,
+      "split": "validation"
+    },
+    {
+      "name": "ta01",
+      "path": "instances/ta/ta01js.txt",
+      "difficulty": "hard",
+      "bks": 1231,
+      "lb": 1231,
+      "split": "validation"
+    },
+    {
+      "name": "ta02",
+      "path": "instances/ta/ta02js.txt",
+      "difficulty": "trivial",
+      "bks": 1244,
+      "lb": 1244,
+      "split": "validation"
+    },
+    {
+      "name": "ta03",
+      "path": "instances/ta/ta03js.txt",
+      "difficulty": "trivial",
+      "bks": 1218,
+      "lb": 1218,
+      "split": "validation"
+    },
+    {
+      "name": "ta04",
+      "path": "instances/ta/ta04js.txt",
+      "difficulty": "trivial",
+      "bks": 1175,
+      "lb": 1175,
+      "split": "validation"
+    },
+    {
+      "name": "ta05",
+      "path": "instances/ta/ta05js.txt",
+      "difficulty": "trivial",
+      "bks": 1224,
+      "lb": 1224,
+      "split": "validation"
+    },
+    {
+      "name": "ta06",
+      "path": "instances/ta/ta06js.txt",
+      "difficulty": "trivial",
+      "bks": 1238,
+      "lb": 1238,
+      "split": "validation"
+    },
+    {
+      "name": "ta07",
+      "path": "instances/ta/ta07js.txt",
+      "difficulty": "trivial",
+      "bks": 1227,
+      "lb": 1227,
+      "split": "validation"
+    },
+    {
+      "name": "ta08",
+      "path": "instances/ta/ta08js.txt",
+      "difficulty": "trivial",
+      "bks": 1217,
+      "lb": 1217,
+      "split": "validation"
+    },
+    {
+      "name": "ta09",
+      "path": "instances/ta/ta09js.txt",
+      "difficulty": "trivial",
+      "bks": 1274,
+      "lb": 1274,
+      "split": "validation"
+    },
+    {
+      "name": "ta10",
+      "path": "instances/ta/ta10js.txt",
+      "difficulty": "trivial",
+      "bks": 1241,
+      "lb": 1241,
+      "split": "validation"
+    },
+    {
+      "name": "ta11",
+      "path": "instances/ta/ta11js.txt",
+      "difficulty": "medium",
+      "bks": 1357,
+      "lb": 1357,
+      "split": "train"
+    },
+    {
+      "name": "ta12",
+      "path": "instances/ta/ta12js.txt",
+      "difficulty": "medium",
+      "bks": 1367,
+      "lb": 1367,
+      "split": "validation"
+    },
+    {
+      "name": "ta13",
+      "path": "instances/ta/ta13js.txt",
+      "difficulty": "easy",
+      "bks": 1342,
+      "lb": 1342,
+      "split": "validation"
+    },
+    {
+      "name": "ta14",
+      "path": "instances/ta/ta14js.txt",
+      "difficulty": "easy",
+      "bks": 1345,
+      "lb": 1345,
+      "split": "validation"
+    },
+    {
+      "name": "ta15",
+      "path": "instances/ta/ta15js.txt",
+      "difficulty": "medium",
+      "bks": 1339,
+      "lb": 1339,
+      "split": "validation"
+    },
+    {
+      "name": "ta16",
+      "path": "instances/ta/ta16js.txt",
+      "difficulty": "medium",
+      "bks": 1360,
+      "lb": 1360,
+      "split": "validation"
+    },
+    {
+      "name": "ta17",
+      "path": "instances/ta/ta17js.txt",
+      "difficulty": "hard",
+      "bks": 1462,
+      "lb": 1462,
+      "split": "validation"
+    },
+    {
+      "name": "ta18",
+      "path": "instances/ta/ta18js.txt",
+      "difficulty": "open",
+      "bks": 1396,
+      "lb": 1393,
+      "split": "train"
+    },
+    {
+      "name": "ta19",
+      "path": "instances/ta/ta19js.txt",
+      "difficulty": "easy",
+      "bks": 1332,
+      "lb": 1332,
+      "split": "validation"
+    },
+    {
+      "name": "ta20",
+      "path": "instances/ta/ta20js.txt",
+      "difficulty": "medium",
+      "bks": 1348,
+      "lb": 1348,
+      "split": "validation"
+    },
+    {
+      "name": "ta21",
+      "path": "instances/ta/ta21js.txt",
+      "difficulty": "hard",
+      "bks": 1642,
+      "lb": 1642,
+      "split": "validation"
+    },
+    {
+      "name": "ta22",
+      "path": "instances/ta/ta22js.txt",
+      "difficulty": "open",
+      "bks": 1600,
+      "lb": 1585,
+      "split": "validation"
+    },
+    {
+      "name": "ta23",
+      "path": "instances/ta/ta23js.txt",
+      "difficulty": "open",
+      "bks": 1557,
+      "lb": 1541,
+      "split": "validation"
+    },
+    {
+      "name": "ta24",
+      "path": "instances/ta/ta24js.txt",
+      "difficulty": "hard",
+      "bks": 1644,
+      "lb": 1644,
+      "split": "validation"
+    },
+    {
+      "name": "ta25",
+      "path": "instances/ta/ta25js.txt",
+      "difficulty": "open",
+      "bks": 1595,
+      "lb": 1584,
+      "split": "validation"
+    },
+    {
+      "name": "ta26",
+      "path": "instances/ta/ta26js.txt",
+      "difficulty": "open",
+      "bks": 1643,
+      "lb": 1615,
+      "split": "validation"
+    },
+    {
+      "name": "ta27",
+      "path": "instances/ta/ta27js.txt",
+      "difficulty": "open",
+      "bks": 1680,
+      "lb": 1673,
+      "split": "validation"
+    },
+    {
+      "name": "ta28",
+      "path": "instances/ta/ta28js.txt",
+      "difficulty": "hard",
+      "bks": 1603,
+      "lb": 1603,
+      "split": "validation"
+    },
+    {
+      "name": "ta29",
+      "path": "instances/ta/ta29js.txt",
+      "difficulty": "open",
+      "bks": 1625,
+      "lb": 1606,
+      "split": "validation"
+    },
+    {
+      "name": "ta30",
+      "path": "instances/ta/ta30js.txt",
+      "difficulty": "open",
+      "bks": 1584,
+      "lb": 1543,
+      "split": "validation"
+    },
+    {
+      "name": "ta31",
+      "path": "instances/ta/ta31js.txt",
+      "difficulty": "closed",
+      "bks": 1764,
+      "lb": 1764,
+      "split": "train"
+    },
+    {
+      "name": "ta32",
+      "path": "instances/ta/ta32js.txt",
+      "difficulty": "open",
+      "bks": 1783,
+      "lb": 1774,
+      "split": "validation"
+    },
+    {
+      "name": "ta33",
+      "path": "instances/ta/ta33js.txt",
+      "difficulty": "open",
+      "bks": 1791,
+      "lb": 1790,
+      "split": "validation"
+    },
+    {
+      "name": "ta34",
+      "path": "instances/ta/ta34js.txt",
+      "difficulty": "closed",
+      "bks": 1828,
+      "lb": 1828,
+      "split": "validation"
+    },
+    {
+      "name": "ta35",
+      "path": "instances/ta/ta35js.txt",
+      "difficulty": "closed",
+      "bks": 2007,
+      "lb": 2007,
+      "split": "validation"
+    },
+    {
+      "name": "ta36",
+      "path": "instances/ta/ta36js.txt",
+      "difficulty": "closed",
+      "bks": 1819,
+      "lb": 1819,
+      "split": "validation"
+    },
+    {
+      "name": "ta37",
+      "path": "instances/ta/ta37js.txt",
+      "difficulty": "closed",
+      "bks": 1771,
+      "lb": 1771,
+      "split": "validation"
+    },
+    {
+      "name": "ta38",
+      "path": "instances/ta/ta38js.txt",
+      "difficulty": "closed",
+      "bks": 1673,
+      "lb": 1673,
+      "split": "validation"
+    },
+    {
+      "name": "ta39",
+      "path": "instances/ta/ta39js.txt",
+      "difficulty": "closed",
+      "bks": 1795,
+      "lb": 1795,
+      "split": "validation"
+    },
+    {
+      "name": "ta40",
+      "path": "instances/ta/ta40js.txt",
+      "difficulty": "open",
+      "bks": 1670,
+      "lb": 1652,
+      "split": "validation"
+    },
+    {
+      "name": "ta41",
+      "path": "instances/ta/ta41js.txt",
+      "difficulty": "open",
+      "bks": 2006,
+      "lb": 1912,
+      "split": "validation"
+    },
+    {
+      "name": "ta42",
+      "path": "instances/ta/ta42js.txt",
+      "difficulty": "open",
+      "bks": 1939,
+      "lb": 1887,
+      "split": "validation"
+    },
+    {
+      "name": "ta43",
+      "path": "instances/ta/ta43js.txt",
+      "difficulty": "open",
+      "bks": 1846,
+      "lb": 1809,
+      "split": "validation"
+    },
+    {
+      "name": "ta44",
+      "path": "instances/ta/ta44js.txt",
+      "difficulty": "open",
+      "bks": 1978,
+      "lb": 1952,
+      "split": "validation"
+    },
+    {
+      "name": "ta45",
+      "path": "instances/ta/ta45js.txt",
+      "difficulty": "closed",
+      "bks": 1997,
+      "lb": 1997,
+      "split": "validation"
+    },
+    {
+      "name": "ta46",
+      "path": "instances/ta/ta46js.txt",
+      "difficulty": "open",
+      "bks": 2002,
+      "lb": 1966,
+      "split": "validation"
+    },
+    {
+      "name": "ta47",
+      "path": "instances/ta/ta47js.txt",
+      "difficulty": "open",
+      "bks": 1889,
+      "lb": 1816,
+      "split": "validation"
+    },
+    {
+      "name": "ta48",
+      "path": "instances/ta/ta48js.txt",
+      "difficulty": "open",
+      "bks": 1937,
+      "lb": 1915,
+      "split": "validation"
+    },
+    {
+      "name": "ta49",
+      "path": "instances/ta/ta49js.txt",
+      "difficulty": "open",
+      "bks": 1960,
+      "lb": 1934,
+      "split": "validation"
+    },
+    {
+      "name": "ta50",
+      "path": "instances/ta/ta50js.txt",
+      "difficulty": "open",
+      "bks": 1923,
+      "lb": 1837,
+      "split": "validation"
+    },
+    {
+      "name": "ta51",
+      "path": "instances/ta/ta51js.txt",
+      "difficulty": "trivial",
+      "bks": 2760,
+      "lb": 2760,
+      "split": "validation"
+    },
+    {
+      "name": "ta52",
+      "path": "instances/ta/ta52js.txt",
+      "difficulty": "trivial",
+      "bks": 2756,
+      "lb": 2756,
+      "split": "validation"
+    },
+    {
+      "name": "ta53",
+      "path": "instances/ta/ta53js.txt",
+      "difficulty": "trivial",
+      "bks": 2717,
+      "lb": 2717,
+      "split": "validation"
+    },
+    {
+      "name": "ta54",
+      "path": "instances/ta/ta54js.txt",
+      "difficulty": "trivial",
+      "bks": 2839,
+      "lb": 2839,
+      "split": "validation"
+    },
+    {
+      "name": "ta55",
+      "path": "instances/ta/ta55js.txt",
+      "difficulty": "trivial",
+      "bks": 2679,
+      "lb": 2679,
+      "split": "validation"
+    },
+    {
+      "name": "ta56",
+      "path": "instances/ta/ta56js.txt",
+      "difficulty": "trivial",
+      "bks": 2781,
+      "lb": 2781,
+      "split": "validation"
+    },
+    {
+      "name": "ta57",
+      "path": "instances/ta/ta57js.txt",
+      "difficulty": "trivial",
+      "bks": 2943,
+      "lb": 2943,
+      "split": "validation"
+    },
+    {
+      "name": "ta58",
+      "path": "instances/ta/ta58js.txt",
+      "difficulty": "trivial",
+      "bks": 2885,
+      "lb": 2885,
+      "split": "validation"
+    },
+    {
+      "name": "ta59",
+      "path": "instances/ta/ta59js.txt",
+      "difficulty": "trivial",
+      "bks": 2655,
+      "lb": 2655,
+      "split": "validation"
+    },
+    {
+      "name": "ta60",
+      "path": "instances/ta/ta60js.txt",
+      "difficulty": "trivial",
+      "bks": 2723,
+      "lb": 2723,
+      "split": "validation"
+    },
+    {
+      "name": "ta61",
+      "path": "instances/ta/ta61js.txt",
+      "difficulty": "trivial",
+      "bks": 2868,
+      "lb": 2868,
+      "split": "validation"
+    },
+    {
+      "name": "ta62",
+      "path": "instances/ta/ta62js.txt",
+      "difficulty": "closed",
+      "bks": 2869,
+      "lb": 2869,
+      "split": "validation"
+    },
+    {
+      "name": "ta63",
+      "path": "instances/ta/ta63js.txt",
+      "difficulty": "trivial",
+      "bks": 2755,
+      "lb": 2755,
+      "split": "validation"
+    },
+    {
+      "name": "ta64",
+      "path": "instances/ta/ta64js.txt",
+      "difficulty": "trivial",
+      "bks": 2702,
+      "lb": 2702,
+      "split": "validation"
+    },
+    {
+      "name": "ta65",
+      "path": "instances/ta/ta65js.txt",
+      "difficulty": "trivial",
+      "bks": 2725,
+      "lb": 2725,
+      "split": "validation"
+    },
+    {
+      "name": "ta66",
+      "path": "instances/ta/ta66js.txt",
+      "difficulty": "trivial",
+      "bks": 2845,
+      "lb": 2845,
+      "split": "validation"
+    },
+    {
+      "name": "ta67",
+      "path": "instances/ta/ta67js.txt",
+      "difficulty": "closed",
+      "bks": 2825,
+      "lb": 2825,
+      "split": "validation"
+    },
+    {
+      "name": "ta68",
+      "path": "instances/ta/ta68js.txt",
+      "difficulty": "trivial",
+      "bks": 2784,
+      "lb": 2784,
+      "split": "validation"
+    },
+    {
+      "name": "ta69",
+      "path": "instances/ta/ta69js.txt",
+      "difficulty": "trivial",
+      "bks": 3071,
+      "lb": 3071,
+      "split": "validation"
+    },
+    {
+      "name": "ta70",
+      "path": "instances/ta/ta70js.txt",
+      "difficulty": "trivial",
+      "bks": 2995,
+      "lb": 2995,
+      "split": "validation"
+    },
+    {
+      "name": "ta71",
+      "path": "instances/ta/ta71js.txt",
+      "difficulty": "trivial",
+      "bks": 5464,
+      "lb": 5464,
+      "split": "validation"
+    },
+    {
+      "name": "ta72",
+      "path": "instances/ta/ta72js.txt",
+      "difficulty": "trivial",
+      "bks": 5181,
+      "lb": 5181,
+      "split": "validation"
+    },
+    {
+      "name": "ta73",
+      "path": "instances/ta/ta73js.txt",
+      "difficulty": "trivial",
+      "bks": 5568,
+      "lb": 5568,
+      "split": "validation"
+    },
+    {
+      "name": "ta74",
+      "path": "instances/ta/ta74js.txt",
+      "difficulty": "trivial",
+      "bks": 5339,
+      "lb": 5339,
+      "split": "validation"
+    },
+    {
+      "name": "ta75",
+      "path": "instances/ta/ta75js.txt",
+      "difficulty": "trivial",
+      "bks": 5392,
+      "lb": 5392,
+      "split": "validation"
+    },
+    {
+      "name": "ta76",
+      "path": "instances/ta/ta76js.txt",
+      "difficulty": "trivial",
+      "bks": 5342,
+      "lb": 5342,
+      "split": "validation"
+    },
+    {
+      "name": "ta77",
+      "path": "instances/ta/ta77js.txt",
+      "difficulty": "trivial",
+      "bks": 5436,
+      "lb": 5436,
+      "split": "validation"
+    },
+    {
+      "name": "ta78",
+      "path": "instances/ta/ta78js.txt",
+      "difficulty": "trivial",
+      "bks": 5394,
+      "lb": 5394,
+      "split": "validation"
+    },
+    {
+      "name": "ta79",
+      "path": "instances/ta/ta79js.txt",
+      "difficulty": "trivial",
+      "bks": 5358,
+      "lb": 5358,
+      "split": "validation"
+    },
+    {
+      "name": "ta80",
+      "path": "instances/ta/ta80js.txt",
+      "difficulty": "trivial",
+      "bks": 5183,
+      "lb": 5183,
+      "split": "validation"
+    },
+    {
+      "name": "dmu01",
+      "path": "instances/dmu/dmu01.txt",
+      "difficulty": "open",
+      "bks": 2563,
+      "lb": 2501,
+      "split": "train"
+    },
+    {
+      "name": "dmu02",
+      "path": "instances/dmu/dmu02.txt",
+      "difficulty": "open",
+      "bks": 2706,
+      "lb": 2651,
+      "split": "validation"
+    },
+    {
+      "name": "dmu03",
+      "path": "instances/dmu/dmu03.txt",
+      "difficulty": "closed",
+      "bks": 2731,
+      "lb": 2731,
+      "split": "train"
+    },
+    {
+      "name": "dmu04",
+      "path": "instances/dmu/dmu04.txt",
+      "difficulty": "open",
+      "bks": 2669,
+      "lb": 2601,
+      "split": "validation"
+    },
+    {
+      "name": "dmu05",
+      "path": "instances/dmu/dmu05.txt",
+      "difficulty": "closed",
+      "bks": 2749,
+      "lb": 2749,
+      "split": "validation"
+    },
+    {
+      "name": "dmu06",
+      "path": "instances/dmu/dmu06.txt",
+      "difficulty": "open",
+      "bks": 3244,
+      "lb": 3042,
+      "split": "validation"
+    },
+    {
+      "name": "dmu07",
+      "path": "instances/dmu/dmu07.txt",
+      "difficulty": "open",
+      "bks": 3046,
+      "lb": 2828,
+      "split": "validation"
+    },
+    {
+      "name": "dmu08",
+      "path": "instances/dmu/dmu08.txt",
+      "difficulty": "open",
+      "bks": 3188,
+      "lb": 3051,
+      "split": "validation"
+    },
+    {
+      "name": "dmu09",
+      "path": "instances/dmu/dmu09.txt",
+      "difficulty": "open",
+      "bks": 3092,
+      "lb": 2956,
+      "split": "validation"
+    },
+    {
+      "name": "dmu10",
+      "path": "instances/dmu/dmu10.txt",
+      "difficulty": "open",
+      "bks": 2984,
+      "lb": 2858,
+      "split": "validation"
+    },
+    {
+      "name": "dmu11",
+      "path": "instances/dmu/dmu11.txt",
+      "difficulty": "open",
+      "bks": 3430,
+      "lb": 3395,
+      "split": "validation"
+    },
+    {
+      "name": "dmu12",
+      "path": "instances/dmu/dmu12.txt",
+      "difficulty": "open",
+      "bks": 3492,
+      "lb": 3481,
+      "split": "validation"
+    },
+    {
+      "name": "dmu13",
+      "path": "instances/dmu/dmu13.txt",
+      "difficulty": "closed",
+      "bks": 3681,
+      "lb": 3681,
+      "split": "validation"
+    },
+    {
+      "name": "dmu14",
+      "path": "instances/dmu/dmu14.txt",
+      "difficulty": "easy",
+      "bks": 3394,
+      "lb": 3394,
+      "split": "validation"
+    },
+    {
+      "name": "dmu15",
+      "path": "instances/dmu/dmu15.txt",
+      "difficulty": "easy",
+      "bks": 3343,
+      "lb": 3343,
+      "split": "validation"
+    },
+    {
+      "name": "dmu16",
+      "path": "instances/dmu/dmu16.txt",
+      "difficulty": "open",
+      "bks": 3751,
+      "lb": 3734,
+      "split": "validation"
+    },
+    {
+      "name": "dmu17",
+      "path": "instances/dmu/dmu17.txt",
+      "difficulty": "open",
+      "bks": 3814,
+      "lb": 3709,
+      "split": "validation"
+    },
+    {
+      "name": "dmu18",
+      "path": "instances/dmu/dmu18.txt",
+      "difficulty": "closed",
+      "bks": 3844,
+      "lb": 3844,
+      "split": "validation"
+    },
+    {
+      "name": "dmu19",
+      "path": "instances/dmu/dmu19.txt",
+      "difficulty": "open",
+      "bks": 3765,
+      "lb": 3672,
+      "split": "validation"
+    },
+    {
+      "name": "dmu20",
+      "path": "instances/dmu/dmu20.txt",
+      "difficulty": "open",
+      "bks": 3710,
+      "lb": 3604,
+      "split": "validation"
+    },
+    {
+      "name": "dmu21",
+      "path": "instances/dmu/dmu21.txt",
+      "difficulty": "trivial",
+      "bks": 4380,
+      "lb": 4380,
+      "split": "train"
+    },
+    {
+      "name": "dmu22",
+      "path": "instances/dmu/dmu22.txt",
+      "difficulty": "trivial",
+      "bks": 4725,
+      "lb": 4725,
+      "split": "validation"
+    },
+    {
+      "name": "dmu23",
+      "path": "instances/dmu/dmu23.txt",
+      "difficulty": "trivial",
+      "bks": 4668,
+      "lb": 4668,
+      "split": "validation"
+    },
+    {
+      "name": "dmu24",
+      "path": "instances/dmu/dmu24.txt",
+      "difficulty": "trivial",
+      "bks": 4648,
+      "lb": 4648,
+      "split": "validation"
+    },
+    {
+      "name": "dmu25",
+      "path": "instances/dmu/dmu25.txt",
+      "difficulty": "trivial",
+      "bks": 4164,
+      "lb": 4164,
+      "split": "validation"
+    },
+    {
+      "name": "dmu26",
+      "path": "instances/dmu/dmu26.txt",
+      "difficulty": "closed",
+      "bks": 4647,
+      "lb": 4647,
+      "split": "validation"
+    },
+    {
+      "name": "dmu27",
+      "path": "instances/dmu/dmu27.txt",
+      "difficulty": "medium",
+      "bks": 4848,
+      "lb": 4848,
+      "split": "validation"
+    },
+    {
+      "name": "dmu28",
+      "path": "instances/dmu/dmu28.txt",
+      "difficulty": "medium",
+      "bks": 4692,
+      "lb": 4692,
+      "split": "validation"
+    },
+    {
+      "name": "dmu29",
+      "path": "instances/dmu/dmu29.txt",
+      "difficulty": "hard",
+      "bks": 4691,
+      "lb": 4691,
+      "split": "validation"
+    },
+    {
+      "name": "dmu30",
+      "path": "instances/dmu/dmu30.txt",
+      "difficulty": "hard",
+      "bks": 4732,
+      "lb": 4732,
+      "split": "validation"
+    },
+    {
+      "name": "dmu31",
+      "path": "instances/dmu/dmu31.txt",
+      "difficulty": "trivial",
+      "bks": 5640,
+      "lb": 5640,
+      "split": "validation"
+    },
+    {
+      "name": "dmu32",
+      "path": "instances/dmu/dmu32.txt",
+      "difficulty": "trivial",
+      "bks": 5927,
+      "lb": 5927,
+      "split": "validation"
+    },
+    {
+      "name": "dmu33",
+      "path": "instances/dmu/dmu33.txt",
+      "difficulty": "trivial",
+      "bks": 5728,
+      "lb": 5728,
+      "split": "validation"
+    },
+    {
+      "name": "dmu34",
+      "path": "instances/dmu/dmu34.txt",
+      "difficulty": "trivial",
+      "bks": 5385,
+      "lb": 5385,
+      "split": "validation"
+    },
+    {
+      "name": "dmu35",
+      "path": "instances/dmu/dmu35.txt",
+      "difficulty": "trivial",
+      "bks": 5635,
+      "lb": 5635,
+      "split": "validation"
+    },
+    {
+      "name": "dmu36",
+      "path": "instances/dmu/dmu36.txt",
+      "difficulty": "easy",
+      "bks": 5621,
+      "lb": 5621,
+      "split": "validation"
+    },
+    {
+      "name": "dmu37",
+      "path": "instances/dmu/dmu37.txt",
+      "difficulty": "medium",
+      "bks": 5851,
+      "lb": 5851,
+      "split": "validation"
+    },
+    {
+      "name": "dmu38",
+      "path": "instances/dmu/dmu38.txt",
+      "difficulty": "medium",
+      "bks": 5713,
+      "lb": 5713,
+      "split": "validation"
+    },
+    {
+      "name": "dmu39",
+      "path": "instances/dmu/dmu39.txt",
+      "difficulty": "easy",
+      "bks": 5747,
+      "lb": 5747,
+      "split": "validation"
+    },
+    {
+      "name": "dmu40",
+      "path": "instances/dmu/dmu40.txt",
+      "difficulty": "easy",
+      "bks": 5577,
+      "lb": 5577,
+      "split": "validation"
+    },
+    {
+      "name": "dmu41",
+      "path": "instances/dmu/dmu41.txt",
+      "difficulty": "open",
+      "bks": 3248,
+      "lb": 3007,
+      "split": "validation"
+    },
+    {
+      "name": "dmu42",
+      "path": "instances/dmu/dmu42.txt",
+      "difficulty": "open",
+      "bks": 3390,
+      "lb": 3224,
+      "split": "validation"
+    },
+    {
+      "name": "dmu43",
+      "path": "instances/dmu/dmu43.txt",
+      "difficulty": "open",
+      "bks": 3441,
+      "lb": 3292,
+      "split": "validation"
+    },
+    {
+      "name": "dmu44",
+      "path": "instances/dmu/dmu44.txt",
+      "difficulty": "open",
+      "bks": 3475,
+      "lb": 3299,
+      "split": "validation"
+    },
+    {
+      "name": "dmu45",
+      "path": "instances/dmu/dmu45.txt",
+      "difficulty": "open",
+      "bks": 3272,
+      "lb": 3039,
+      "split": "validation"
+    },
+    {
+      "name": "dmu46",
+      "path": "instances/dmu/dmu46.txt",
+      "difficulty": "open",
+      "bks": 4035,
+      "lb": 3575,
+      "split": "validation"
+    },
+    {
+      "name": "dmu47",
+      "path": "instances/dmu/dmu47.txt",
+      "difficulty": "open",
+      "bks": 3939,
+      "lb": 3522,
+      "split": "validation"
+    },
+    {
+      "name": "dmu48",
+      "path": "instances/dmu/dmu48.txt",
+      "difficulty": "open",
+      "bks": 3763,
+      "lb": 3447,
+      "split": "validation"
+    },
+    {
+      "name": "dmu49",
+      "path": "instances/dmu/dmu49.txt",
+      "difficulty": "open",
+      "bks": 3710,
+      "lb": 3403,
+      "split": "validation"
+    },
+    {
+      "name": "dmu50",
+      "path": "instances/dmu/dmu50.txt",
+      "difficulty": "open",
+      "bks": 3729,
+      "lb": 3496,
+      "split": "validation"
+    },
+    {
+      "name": "dmu51",
+      "path": "instances/dmu/dmu51.txt",
+      "difficulty": "open",
+      "bks": 4156,
+      "lb": 3954,
+      "split": "validation"
+    },
+    {
+      "name": "dmu52",
+      "path": "instances/dmu/dmu52.txt",
+      "difficulty": "open",
+      "bks": 4311,
+      "lb": 4094,
+      "split": "validation"
+    },
+    {
+      "name": "dmu53",
+      "path": "instances/dmu/dmu53.txt",
+      "difficulty": "open",
+      "bks": 4390,
+      "lb": 4141,
+      "split": "validation"
+    },
+    {
+      "name": "dmu54",
+      "path": "instances/dmu/dmu54.txt",
+      "difficulty": "open",
+      "bks": 4362,
+      "lb": 4202,
+      "split": "validation"
+    },
+    {
+      "name": "dmu55",
+      "path": "instances/dmu/dmu55.txt",
+      "difficulty": "open",
+      "bks": 4270,
+      "lb": 4146,
+      "split": "validation"
+    },
+    {
+      "name": "dmu56",
+      "path": "instances/dmu/dmu56.txt",
+      "difficulty": "open",
+      "bks": 4941,
+      "lb": 4554,
+      "split": "validation"
+    },
+    {
+      "name": "dmu57",
+      "path": "instances/dmu/dmu57.txt",
+      "difficulty": "open",
+      "bks": 4663,
+      "lb": 4302,
+      "split": "validation"
+    },
+    {
+      "name": "dmu58",
+      "path": "instances/dmu/dmu58.txt",
+      "difficulty": "open",
+      "bks": 4708,
+      "lb": 4319,
+      "split": "validation"
+    },
+    {
+      "name": "dmu59",
+      "path": "instances/dmu/dmu59.txt",
+      "difficulty": "open",
+      "bks": 4619,
+      "lb": 4219,
+      "split": "validation"
+    },
+    {
+      "name": "dmu60",
+      "path": "instances/dmu/dmu60.txt",
+      "difficulty": "open",
+      "bks": 4739,
+      "lb": 4319,
+      "split": "validation"
+    },
+    {
+      "name": "dmu61",
+      "path": "instances/dmu/dmu61.txt",
+      "difficulty": "open",
+      "bks": 5172,
+      "lb": 4917,
+      "split": "validation"
+    },
+    {
+      "name": "dmu62",
+      "path": "instances/dmu/dmu62.txt",
+      "difficulty": "open",
+      "bks": 5251,
+      "lb": 5041,
+      "split": "validation"
+    },
+    {
+      "name": "dmu63",
+      "path": "instances/dmu/dmu63.txt",
+      "difficulty": "open",
+      "bks": 5323,
+      "lb": 5111,
+      "split": "validation"
+    },
+    {
+      "name": "dmu64",
+      "path": "instances/dmu/dmu64.txt",
+      "difficulty": "open",
+      "bks": 5240,
+      "lb": 5130,
+      "split": "validation"
+    },
+    {
+      "name": "dmu65",
+      "path": "instances/dmu/dmu65.txt",
+      "difficulty": "open",
+      "bks": 5190,
+      "lb": 5107,
+      "split": "validation"
+    },
+    {
+      "name": "dmu66",
+      "path": "instances/dmu/dmu66.txt",
+      "difficulty": "open",
+      "bks": 5717,
+      "lb": 5397,
+      "split": "validation"
+    },
+    {
+      "name": "dmu67",
+      "path": "instances/dmu/dmu67.txt",
+      "difficulty": "open",
+      "bks": 5779,
+      "lb": 5589,
+      "split": "validation"
+    },
+    {
+      "name": "dmu68",
+      "path": "instances/dmu/dmu68.txt",
+      "difficulty": "open",
+      "bks": 5765,
+      "lb": 5426,
+      "split": "validation"
+    },
+    {
+      "name": "dmu69",
+      "path": "instances/dmu/dmu69.txt",
+      "difficulty": "open",
+      "bks": 5709,
+      "lb": 5423,
+      "split": "validation"
+    },
+    {
+      "name": "dmu70",
+      "path": "instances/dmu/dmu70.txt",
+      "difficulty": "open",
+      "bks": 5889,
+      "lb": 5501,
+      "split": "validation"
+    },
+    {
+      "name": "dmu71",
+      "path": "instances/dmu/dmu71.txt",
+      "difficulty": "open",
+      "bks": 6223,
+      "lb": 6080,
+      "split": "validation"
+    },
+    {
+      "name": "dmu72",
+      "path": "instances/dmu/dmu72.txt",
+      "difficulty": "open",
+      "bks": 6463,
+      "lb": 6395,
+      "split": "validation"
+    },
+    {
+      "name": "dmu73",
+      "path": "instances/dmu/dmu73.txt",
+      "difficulty": "open",
+      "bks": 6153,
+      "lb": 6001,
+      "split": "validation"
+    },
+    {
+      "name": "dmu74",
+      "path": "instances/dmu/dmu74.txt",
+      "difficulty": "open",
+      "bks": 6196,
+      "lb": 6123,
+      "split": "validation"
+    },
+    {
+      "name": "dmu75",
+      "path": "instances/dmu/dmu75.txt",
+      "difficulty": "open",
+      "bks": 6189,
+      "lb": 6029,
+      "split": "validation"
+    },
+    {
+      "name": "dmu76",
+      "path": "instances/dmu/dmu76.txt",
+      "difficulty": "open",
+      "bks": 6807,
+      "lb": 6342,
+      "split": "validation"
+    },
+    {
+      "name": "dmu77",
+      "path": "instances/dmu/dmu77.txt",
+      "difficulty": "open",
+      "bks": 6792,
+      "lb": 6499,
+      "split": "validation"
+    },
+    {
+      "name": "dmu78",
+      "path": "instances/dmu/dmu78.txt",
+      "difficulty": "open",
+      "bks": 6770,
+      "lb": 6586,
+      "split": "validation"
+    },
+    {
+      "name": "dmu79",
+      "path": "instances/dmu/dmu79.txt",
+      "difficulty": "open",
+      "bks": 6952,
+      "lb": 6650,
+      "split": "validation"
+    },
+    {
+      "name": "dmu80",
+      "path": "instances/dmu/dmu80.txt",
+      "difficulty": "open",
+      "bks": 6673,
+      "lb": 6459,
+      "split": "validation"
+    }
+  ]
+}

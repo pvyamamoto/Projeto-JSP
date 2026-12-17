@@ -1,0 +1,38 @@
+========================================================================
+               RESUMO DO BATCH DE TESTES - ALGORITMO MEMETICO           
+========================================================================
+Familia testada        : ft (instances\ft)
+Executavel             : bin\AM_v2.exe
+Pasta do batch         : out\AM\batch_AMv2_ft_oficial_2
+Execucoes por instancia: 5
+Inicio                 : 2026-12-16 20:45:15
+Fim                    : 2026-12-16 20:57:59
+Tempo total do batch   : 764.2471 segundos (00h 12m 44.247s)
+
+------------------------- PARAMETROS UTILIZADOS ------------------------
+numGeracoes           : 800
+ind                   : 150
+percCand              : 50.0
+percCandN             : 30.0
+stepN                 : 2.0
+movWN                 : 2
+percCandWN            : 50.0
+percRandInd           : 70.0
+chanceCrossover       : 90.0
+chanceMut             : 20.0
+intensidadeMut        : 5
+percMutGlobal         : 75.0
+iterMutGlobal         : 200
+percClones            : 21.0
+iterResetClones       : 0.0
+percClonesReset       : 0.0
+percTorneioSub        : 10.0
+limiteInferior        : 0
+
+------------------- RESULTADOS POR INSTANCIA (MELHOR) ------------------
+Instancia      |    BKS | Melhor Makespan |  Gap (%) | Tempo Melhor (s) |  Run | Makespan Medio | Tempo Medio (s)
+----------------------------------------------------------------------------------------------------------------
+ft06           |     55 |              55 |    0.00% |         0.017000 |    1 |          55.00 |        0.017400
+ft10           |    930 |             936 |    0.65% |        45.028000 |    3 |         944.80 |       55.909000
+ft20           |   1165 |            1165 |    0.00% |        36.779000 |    3 |        1166.60 |       96.820200
+================================================================================================================

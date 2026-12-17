@@ -1,0 +1,332 @@
+{
+  "time_limits": {
+    "trivial": 10,
+    "easy": 30,
+    "medium": 90,
+    "hard": 180,
+    "closed": 180,
+    "open": 180
+  },
+  "instances": [
+    {
+      "name": "la01",
+      "path": "instances/la/la01.txt",
+      "difficulty": "easy",
+      "bks": 666,
+      "lb": 666,
+      "split": "train"
+    },
+    {
+      "name": "la02",
+      "path": "instances/la/la02.txt",
+      "difficulty": "trivial",
+      "bks": 655,
+      "lb": 655,
+      "split": "train"
+    },
+    {
+      "name": "la03",
+      "path": "instances/la/la03.txt",
+      "difficulty": "trivial",
+      "bks": 597,
+      "lb": 597,
+      "split": "validation"
+    },
+    {
+      "name": "la04",
+      "path": "instances/la/la04.txt",
+      "difficulty": "trivial",
+      "bks": 590,
+      "lb": 590,
+      "split": "validation"
+    },
+    {
+      "name": "la05",
+      "path": "instances/la/la05.txt",
+      "difficulty": "trivial",
+      "bks": 593,
+      "lb": 593,
+      "split": "validation"
+    },
+    {
+      "name": "la06",
+      "path": "instances/la/la06.txt",
+      "difficulty": "trivial",
+      "bks": 926,
+      "lb": 926,
+      "split": "validation"
+    },
+    {
+      "name": "la07",
+      "path": "instances/la/la07.txt",
+      "difficulty": "trivial",
+      "bks": 890,
+      "lb": 890,
+      "split": "validation"
+    },
+    {
+      "name": "la08",
+      "path": "instances/la/la08.txt",
+      "difficulty": "trivial",
+      "bks": 863,
+      "lb": 863,
+      "split": "validation"
+    },
+    {
+      "name": "la09",
+      "path": "instances/la/la09.txt",
+      "difficulty": "trivial",
+      "bks": 951,
+      "lb": 951,
+      "split": "validation"
+    },
+    {
+      "name": "la10",
+      "path": "instances/la/la10.txt",
+      "difficulty": "trivial",
+      "bks": 958,
+      "lb": 958,
+      "split": "validation"
+    },
+    {
+      "name": "la11",
+      "path": "instances/la/la11.txt",
+      "difficulty": "trivial",
+      "bks": 1222,
+      "lb": 1222,
+      "split": "validation"
+    },
+    {
+      "name": "la12",
+      "path": "instances/la/la12.txt",
+      "difficulty": "trivial",
+      "bks": 1039,
+      "lb": 1039,
+      "split": "validation"
+    },
+    {
+      "name": "la13",
+      "path": "instances/la/la13.txt",
+      "difficulty": "trivial",
+      "bks": 1150,
+      "lb": 1150,
+      "split": "validation"
+    },
+    {
+      "name": "la14",
+      "path": "instances/la/la14.txt",
+      "difficulty": "trivial",
+      "bks": 1292,
+      "lb": 1292,
+      "split": "validation"
+    },
+    {
+      "name": "la15",
+      "path": "instances/la/la15.txt",
+      "difficulty": "trivial",
+      "bks": 1207,
+      "lb": 1207,
+      "split": "validation"
+    },
+    {
+      "name": "la16",
+      "path": "instances/la/la16.txt",
+      "difficulty": "trivial",
+      "bks": 945,
+      "lb": 945,
+      "split": "train"
+    },
+    {
+      "name": "la17",
+      "path": "instances/la/la17.txt",
+      "difficulty": "trivial",
+      "bks": 784,
+      "lb": 784,
+      "split": "validation"
+    },
+    {
+      "name": "la18",
+      "path": "instances/la/la18.txt",
+      "difficulty": "trivial",
+      "bks": 848,
+      "lb": 848,
+      "split": "validation"
+    },
+    {
+      "name": "la19",
+      "path": "instances/la/la19.txt",
+      "difficulty": "trivial",
+      "bks": 842,
+      "lb": 842,
+      "split": "validation"
+    },
+    {
+      "name": "la20",
+      "path": "instances/la/la20.txt",
+      "difficulty": "trivial",
+      "bks": 902,
+      "lb": 902,
+      "split": "validation"
+    },
+    {
+      "name": "la21",
+      "path": "instances/la/la21.txt",
+      "difficulty": "easy",
+      "bks": 1046,
+      "lb": 1046,
+      "split": "train"
+    },
+    {
+      "name": "la22",
+      "path": "instances/la/la22.txt",
+      "difficulty": "trivial",
+      "bks": 927,
+      "lb": 927,
+      "split": "validation"
+    },
+    {
+      "name": "la23",
+      "path": "instances/la/la23.txt",
+      "difficulty": "trivial",
+      "bks": 1032,
+      "lb": 1032,
+      "split": "validation"
+    },
+    {
+      "name": "la24",
+      "path": "instances/la/la24.txt",
+      "difficulty": "easy",
+      "bks": 935,
+      "lb": 935,
+      "split": "validation"
+    },
+    {
+      "name": "la25",
+      "path": "instances/la/la25.txt",
+      "difficulty": "easy",
+      "bks": 977,
+      "lb": 977,
+      "split": "validation"
+    },
+    {
+      "name": "la26",
+      "path": "instances/la/la26.txt",
+      "difficulty": "trivial",
+      "bks": 1218,
+      "lb": 1218,
+      "split": "validation"
+    },
+    {
+      "name": "la27",
+      "path": "instances/la/la27.txt",
+      "difficulty": "easy",
+      "bks": 1235,
+      "lb": 1235,
+      "split": "validation"
+    },
+    {
+      "name": "la28",
+      "path": "instances/la/la28.txt",
+      "difficulty": "trivial",
+      "bks": 1216,
+      "lb": 1216,
+      "split": "validation"
+    },
+    {
+      "name": "la29",
+      "path": "instances/la/la29.txt",
+      "difficulty": "hard",
+      "bks": 1152,
+      "lb": 1152,
+      "split": "train"
+    },
+    {
+      "name": "la30",
+      "path": "instances/la/la30.txt",
+      "difficulty": "trivial",
+      "bks": 1355,
+      "lb": 1355,
+      "split": "validation"
+    },
+    {
+      "name": "la31",
+      "path": "instances/la/la31.txt",
+      "difficulty": "trivial",
+      "bks": 1784,
+      "lb": 1784,
+      "split": "train"
+    },
+    {
+      "name": "la32",
+      "path": "instances/la/la32.txt",
+      "difficulty": "trivial",
+      "bks": 1850,
+      "lb": 1850,
+      "split": "validation"
+    },
+    {
+      "name": "la33",
+      "path": "instances/la/la33.txt",
+      "difficulty": "trivial",
+      "bks": 1719,
+      "lb": 1719,
+      "split": "validation"
+    },
+    {
+      "name": "la34",
+      "path": "instances/la/la34.txt",
+      "difficulty": "trivial",
+      "bks": 1721,
+      "lb": 1721,
+      "split": "validation"
+    },
+    {
+      "name": "la35",
+      "path": "instances/la/la35.txt",
+      "difficulty": "trivial",
+      "bks": 1888,
+      "lb": 1888,
+      "split": "validation"
+    },
+    {
+      "name": "la36",
+      "path": "instances/la/la36.txt",
+      "difficulty": "easy",
+      "bks": 1268,
+      "lb": 1268,
+      "split": "train"
+    },
+    {
+      "name": "la37",
+      "path": "instances/la/la37.txt",
+      "difficulty": "easy",
+      "bks": 1397,
+      "lb": 1397,
+      "split": "validation"
+    },
+    {
+      "name": "la38",
+      "path": "instances/la/la38.txt",
+      "difficulty": "medium",
+      "bks": 1196,
+      "lb": 1196,
+      "split": "train"
+    },
+    {
+      "name": "la39",
+      "path": "instances/la/la39.txt",
+      "difficulty": "easy",
+      "bks": 1233,
+      "lb": 1233,
+      "split": "validation"
+    },
+    {
+      "name": "la40",
+      "path": "instances/la/la40.txt",
+      "difficulty": "medium",
+      "bks": 1222,
+      "lb": 1222,
+      "split": "validation"
+    }
+  ]
+}

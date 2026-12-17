@@ -1,0 +1,652 @@
+{
+  "time_limits": {
+    "trivial": 20,
+    "easy": 60,
+    "medium": 120,
+    "hard": 300,
+    "closed": 300,
+    "open": 600
+  },
+  "instances": [
+    {
+      "name": "ta01",
+      "path": "instances/ta/ta01js.txt",
+      "difficulty": "hard",
+      "bks": 1231,
+      "lb": 1231,
+      "split": "train"
+    },
+    {
+      "name": "ta02",
+      "path": "instances/ta/ta02js.txt",
+      "difficulty": "trivial",
+      "bks": 1244,
+      "lb": 1244,
+      "split": "train"
+    },
+    {
+      "name": "ta03",
+      "path": "instances/ta/ta03js.txt",
+      "difficulty": "trivial",
+      "bks": 1218,
+      "lb": 1218,
+      "split": "validation"
+    },
+    {
+      "name": "ta04",
+      "path": "instances/ta/ta04js.txt",
+      "difficulty": "trivial",
+      "bks": 1175,
+      "lb": 1175,
+      "split": "validation"
+    },
+    {
+      "name": "ta05",
+      "path": "instances/ta/ta05js.txt",
+      "difficulty": "trivial",
+      "bks": 1224,
+      "lb": 1224,
+      "split": "validation"
+    },
+    {
+      "name": "ta06",
+      "path": "instances/ta/ta06js.txt",
+      "difficulty": "trivial",
+      "bks": 1238,
+      "lb": 1238,
+      "split": "validation"
+    },
+    {
+      "name": "ta07",
+      "path": "instances/ta/ta07js.txt",
+      "difficulty": "trivial",
+      "bks": 1227,
+      "lb": 1227,
+      "split": "validation"
+    },
+    {
+      "name": "ta08",
+      "path": "instances/ta/ta08js.txt",
+      "difficulty": "trivial",
+      "bks": 1217,
+      "lb": 1217,
+      "split": "validation"
+    },
+    {
+      "name": "ta09",
+      "path": "instances/ta/ta09js.txt",
+      "difficulty": "trivial",
+      "bks": 1274,
+      "lb": 1274,
+      "split": "validation"
+    },
+    {
+      "name": "ta10",
+      "path": "instances/ta/ta10js.txt",
+      "difficulty": "trivial",
+      "bks": 1241,
+      "lb": 1241,
+      "split": "validation"
+    },
+    {
+      "name": "ta11",
+      "path": "instances/ta/ta11js.txt",
+      "difficulty": "medium",
+      "bks": 1357,
+      "lb": 1357,
+      "split": "train"
+    },
+    {
+      "name": "ta12",
+      "path": "instances/ta/ta12js.txt",
+      "difficulty": "medium",
+      "bks": 1367,
+      "lb": 1367,
+      "split": "validation"
+    },
+    {
+      "name": "ta13",
+      "path": "instances/ta/ta13js.txt",
+      "difficulty": "easy",
+      "bks": 1342,
+      "lb": 1342,
+      "split": "train"
+    },
+    {
+      "name": "ta14",
+      "path": "instances/ta/ta14js.txt",
+      "difficulty": "easy",
+      "bks": 1345,
+      "lb": 1345,
+      "split": "validation"
+    },
+    {
+      "name": "ta15",
+      "path": "instances/ta/ta15js.txt",
+      "difficulty": "medium",
+      "bks": 1339,
+      "lb": 1339,
+      "split": "validation"
+    },
+    {
+      "name": "ta16",
+      "path": "instances/ta/ta16js.txt",
+      "difficulty": "medium",
+      "bks": 1360,
+      "lb": 1360,
+      "split": "validation"
+    },
+    {
+      "name": "ta17",
+      "path": "instances/ta/ta17js.txt",
+      "difficulty": "hard",
+      "bks": 1462,
+      "lb": 1462,
+      "split": "validation"
+    },
+    {
+      "name": "ta18",
+      "path": "instances/ta/ta18js.txt",
+      "difficulty": "open",
+      "bks": 1396,
+      "lb": 1393,
+      "split": "train"
+    },
+    {
+      "name": "ta19",
+      "path": "instances/ta/ta19js.txt",
+      "difficulty": "easy",
+      "bks": 1332,
+      "lb": 1332,
+      "split": "validation"
+    },
+    {
+      "name": "ta20",
+      "path": "instances/ta/ta20js.txt",
+      "difficulty": "medium",
+      "bks": 1348,
+      "lb": 1348,
+      "split": "validation"
+    },
+    {
+      "name": "ta21",
+      "path": "instances/ta/ta21js.txt",
+      "difficulty": "hard",
+      "bks": 1642,
+      "lb": 1642,
+      "split": "train"
+    },
+    {
+      "name": "ta22",
+      "path": "instances/ta/ta22js.txt",
+      "difficulty": "open",
+      "bks": 1600,
+      "lb": 1585,
+      "split": "train"
+    },
+    {
+      "name": "ta23",
+      "path": "instances/ta/ta23js.txt",
+      "difficulty": "open",
+      "bks": 1557,
+      "lb": 1541,
+      "split": "validation"
+    },
+    {
+      "name": "ta24",
+      "path": "instances/ta/ta24js.txt",
+      "difficulty": "hard",
+      "bks": 1644,
+      "lb": 1644,
+      "split": "validation"
+    },
+    {
+      "name": "ta25",
+      "path": "instances/ta/ta25js.txt",
+      "difficulty": "open",
+      "bks": 1595,
+      "lb": 1584,
+      "split": "validation"
+    },
+    {
+      "name": "ta26",
+      "path": "instances/ta/ta26js.txt",
+      "difficulty": "open",
+      "bks": 1643,
+      "lb": 1615,
+      "split": "validation"
+    },
+    {
+      "name": "ta27",
+      "path": "instances/ta/ta27js.txt",
+      "difficulty": "open",
+      "bks": 1680,
+      "lb": 1673,
+      "split": "validation"
+    },
+    {
+      "name": "ta28",
+      "path": "instances/ta/ta28js.txt",
+      "difficulty": "hard",
+      "bks": 1603,
+      "lb": 1603,
+      "split": "validation"
+    },
+    {
+      "name": "ta29",
+      "path": "instances/ta/ta29js.txt",
+      "difficulty": "open",
+      "bks": 1625,
+      "lb": 1606,
+      "split": "validation"
+    },
+    {
+      "name": "ta30",
+      "path": "instances/ta/ta30js.txt",
+      "difficulty": "open",
+      "bks": 1584,
+      "lb": 1543,
+      "split": "validation"
+    },
+    {
+      "name": "ta31",
+      "path": "instances/ta/ta31js.txt",
+      "difficulty": "closed",
+      "bks": 1764,
+      "lb": 1764,
+      "split": "train"
+    },
+    {
+      "name": "ta32",
+      "path": "instances/ta/ta32js.txt",
+      "difficulty": "open",
+      "bks": 1783,
+      "lb": 1774,
+      "split": "validation"
+    },
+    {
+      "name": "ta33",
+      "path": "instances/ta/ta33js.txt",
+      "difficulty": "open",
+      "bks": 1791,
+      "lb": 1790,
+      "split": "validation"
+    },
+    {
+      "name": "ta34",
+      "path": "instances/ta/ta34js.txt",
+      "difficulty": "closed",
+      "bks": 1828,
+      "lb": 1828,
+      "split": "validation"
+    },
+    {
+      "name": "ta35",
+      "path": "instances/ta/ta35js.txt",
+      "difficulty": "closed",
+      "bks": 2007,
+      "lb": 2007,
+      "split": "validation"
+    },
+    {
+      "name": "ta36",
+      "path": "instances/ta/ta36js.txt",
+      "difficulty": "closed",
+      "bks": 1819,
+      "lb": 1819,
+      "split": "validation"
+    },
+    {
+      "name": "ta37",
+      "path": "instances/ta/ta37js.txt",
+      "difficulty": "closed",
+      "bks": 1771,
+      "lb": 1771,
+      "split": "validation"
+    },
+    {
+      "name": "ta38",
+      "path": "instances/ta/ta38js.txt",
+      "difficulty": "closed",
+      "bks": 1673,
+      "lb": 1673,
+      "split": "validation"
+    },
+    {
+      "name": "ta39",
+      "path": "instances/ta/ta39js.txt",
+      "difficulty": "closed",
+      "bks": 1795,
+      "lb": 1795,
+      "split": "validation"
+    },
+    {
+      "name": "ta40",
+      "path": "instances/ta/ta40js.txt",
+      "difficulty": "open",
+      "bks": 1670,
+      "lb": 1652,
+      "split": "validation"
+    },
+    {
+      "name": "ta41",
+      "path": "instances/ta/ta41js.txt",
+      "difficulty": "open",
+      "bks": 2006,
+      "lb": 1912,
+      "split": "validation"
+    },
+    {
+      "name": "ta42",
+      "path": "instances/ta/ta42js.txt",
+      "difficulty": "open",
+      "bks": 1939,
+      "lb": 1887,
+      "split": "validation"
+    },
+    {
+      "name": "ta43",
+      "path": "instances/ta/ta43js.txt",
+      "difficulty": "open",
+      "bks": 1846,
+      "lb": 1809,
+      "split": "validation"
+    },
+    {
+      "name": "ta44",
+      "path": "instances/ta/ta44js.txt",
+      "difficulty": "open",
+      "bks": 1978,
+      "lb": 1952,
+      "split": "validation"
+    },
+    {
+      "name": "ta45",
+      "path": "instances/ta/ta45js.txt",
+      "difficulty": "closed",
+      "bks": 1997,
+      "lb": 1997,
+      "split": "validation"
+    },
+    {
+      "name": "ta46",
+      "path": "instances/ta/ta46js.txt",
+      "difficulty": "open",
+      "bks": 2002,
+      "lb": 1966,
+      "split": "validation"
+    },
+    {
+      "name": "ta47",
+      "path": "instances/ta/ta47js.txt",
+      "difficulty": "open",
+      "bks": 1889,
+      "lb": 1816,
+      "split": "validation"
+    },
+    {
+      "name": "ta48",
+      "path": "instances/ta/ta48js.txt",
+      "difficulty": "open",
+      "bks": 1937,
+      "lb": 1915,
+      "split": "validation"
+    },
+    {
+      "name": "ta49",
+      "path": "instances/ta/ta49js.txt",
+      "difficulty": "open",
+      "bks": 1960,
+      "lb": 1934,
+      "split": "validation"
+    },
+    {
+      "name": "ta50",
+      "path": "instances/ta/ta50js.txt",
+      "difficulty": "open",
+      "bks": 1923,
+      "lb": 1837,
+      "split": "validation"
+    },
+    {
+      "name": "ta51",
+      "path": "instances/ta/ta51js.txt",
+      "difficulty": "trivial",
+      "bks": 2760,
+      "lb": 2760,
+      "split": "train"
+    },
+    {
+      "name": "ta52",
+      "path": "instances/ta/ta52js.txt",
+      "difficulty": "trivial",
+      "bks": 2756,
+      "lb": 2756,
+      "split": "validation"
+    },
+    {
+      "name": "ta53",
+      "path": "instances/ta/ta53js.txt",
+      "difficulty": "trivial",
+      "bks": 2717,
+      "lb": 2717,
+      "split": "validation"
+    },
+    {
+      "name": "ta54",
+      "path": "instances/ta/ta54js.txt",
+      "difficulty": "trivial",
+      "bks": 2839,
+      "lb": 2839,
+      "split": "validation"
+    },
+    {
+      "name": "ta55",
+      "path": "instances/ta/ta55js.txt",
+      "difficulty": "trivial",
+      "bks": 2679,
+      "lb": 2679,
+      "split": "validation"
+    },
+    {
+      "name": "ta56",
+      "path": "instances/ta/ta56js.txt",
+      "difficulty": "trivial",
+      "bks": 2781,
+      "lb": 2781,
+      "split": "validation"
+    },
+    {
+      "name": "ta57",
+      "path": "instances/ta/ta57js.txt",
+      "difficulty": "trivial",
+      "bks": 2943,
+      "lb": 2943,
+      "split": "validation"
+    },
+    {
+      "name": "ta58",
+      "path": "instances/ta/ta58js.txt",
+      "difficulty": "trivial",
+      "bks": 2885,
+      "lb": 2885,
+      "split": "validation"
+    },
+    {
+      "name": "ta59",
+      "path": "instances/ta/ta59js.txt",
+      "difficulty": "trivial",
+      "bks": 2655,
+      "lb": 2655,
+      "split": "validation"
+    },
+    {
+      "name": "ta60",
+      "path": "instances/ta/ta60js.txt",
+      "difficulty": "trivial",
+      "bks": 2723,
+      "lb": 2723,
+      "split": "validation"
+    },
+    {
+      "name": "ta61",
+      "path": "instances/ta/ta61js.txt",
+      "difficulty": "trivial",
+      "bks": 2868,
+      "lb": 2868,
+      "split": "validation"
+    },
+    {
+      "name": "ta62",
+      "path": "instances/ta/ta62js.txt",
+      "difficulty": "closed",
+      "bks": 2869,
+      "lb": 2869,
+      "split": "validation"
+    },
+    {
+      "name": "ta63",
+      "path": "instances/ta/ta63js.txt",
+      "difficulty": "trivial",
+      "bks": 2755,
+      "lb": 2755,
+      "split": "validation"
+    },
+    {
+      "name": "ta64",
+      "path": "instances/ta/ta64js.txt",
+      "difficulty": "trivial",
+      "bks": 2702,
+      "lb": 2702,
+      "split": "validation"
+    },
+    {
+      "name": "ta65",
+      "path": "instances/ta/ta65js.txt",
+      "difficulty": "trivial",
+      "bks": 2725,
+      "lb": 2725,
+      "split": "validation"
+    },
+    {
+      "name": "ta66",
+      "path": "instances/ta/ta66js.txt",
+      "difficulty": "trivial",
+      "bks": 2845,
+      "lb": 2845,
+      "split": "validation"
+    },
+    {
+      "name": "ta67",
+      "path": "instances/ta/ta67js.txt",
+      "difficulty": "closed",
+      "bks": 2825,
+      "lb": 2825,
+      "split": "validation"
+    },
+    {
+      "name": "ta68",
+      "path": "instances/ta/ta68js.txt",
+      "difficulty": "trivial",
+      "bks": 2784,
+      "lb": 2784,
+      "split": "validation"
+    },
+    {
+      "name": "ta69",
+      "path": "instances/ta/ta69js.txt",
+      "difficulty": "trivial",
+      "bks": 3071,
+      "lb": 3071,
+      "split": "validation"
+    },
+    {
+      "name": "ta70",
+      "path": "instances/ta/ta70js.txt",
+      "difficulty": "trivial",
+      "bks": 2995,
+      "lb": 2995,
+      "split": "validation"
+    },
+    {
+      "name": "ta71",
+      "path": "instances/ta/ta71js.txt",
+      "difficulty": "trivial",
+      "bks": 5464,
+      "lb": 5464,
+      "split": "validation"
+    },
+    {
+      "name": "ta72",
+      "path": "instances/ta/ta72js.txt",
+      "difficulty": "trivial",
+      "bks": 5181,
+      "lb": 5181,
+      "split": "validation"
+    },
+    {
+      "name": "ta73",
+      "path": "instances/ta/ta73js.txt",
+      "difficulty": "trivial",
+      "bks": 5568,
+      "lb": 5568,
+      "split": "validation"
+    },
+    {
+      "name": "ta74",
+      "path": "instances/ta/ta74js.txt",
+      "difficulty": "trivial",
+      "bks": 5339,
+      "lb": 5339,
+      "split": "validation"
+    },
+    {
+      "name": "ta75",
+      "path": "instances/ta/ta75js.txt",
+      "difficulty": "trivial",
+      "bks": 5392,
+      "lb": 5392,
+      "split": "validation"
+    },
+    {
+      "name": "ta76",
+      "path": "instances/ta/ta76js.txt",
+      "difficulty": "trivial",
+      "bks": 5342,
+      "lb": 5342,
+      "split": "validation"
+    },
+    {
+      "name": "ta77",
+      "path": "instances/ta/ta77js.txt",
+      "difficulty": "trivial",
+      "bks": 5436,
+      "lb": 5436,
+      "split": "validation"
+    },
+    {
+      "name": "ta78",
+      "path": "instances/ta/ta78js.txt",
+      "difficulty": "trivial",
+      "bks": 5394,
+      "lb": 5394,
+      "split": "validation"
+    },
+    {
+      "name": "ta79",
+      "path": "instances/ta/ta79js.txt",
+      "difficulty": "trivial",
+      "bks": 5358,
+      "lb": 5358,
+      "split": "validation"
+    },
+    {
+      "name": "ta80",
+      "path": "instances/ta/ta80js.txt",
+      "difficulty": "trivial",
+      "bks": 5183,
+      "lb": 5183,
+      "split": "validation"
+    }
+  ]
+}

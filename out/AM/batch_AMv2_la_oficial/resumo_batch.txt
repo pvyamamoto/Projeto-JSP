@@ -1,0 +1,40 @@
+========================================================================
+               RESUMO DO BATCH DE TESTES - ALGORITMO MEMETICO           
+========================================================================
+Familia testada        : custom (instances)
+Executavel             : bin\AM_v2.exe
+Pasta do batch         : out\AM\batch_AMv2_la_oficial
+Execucoes por instancia: 5
+Inicio                 : 2026-12-16 19:39:52
+Fim                    : 2026-12-16 19:47:08
+Tempo total do batch   : 435.7380 segundos (00h 07m 15.738s)
+
+------------------------- PARAMETROS UTILIZADOS ------------------------
+numGeracoes           : 800
+ind                   : 70
+percCand              : 83.0
+percCandN             : 20.0
+stepN                 : 12.5
+movWN                 : 1
+percCandWN            : 70.0
+percRandInd           : 55.0
+chanceCrossover       : 90.0
+chanceMut             : 28.0
+intensidadeMut        : 4
+percMutGlobal         : 60.0
+iterMutGlobal         : 190
+percClones            : 20.0
+iterResetClones       : 280
+percClonesReset       : 18.5
+percTorneioSub        : 10.0
+limiteInferior        : 0
+
+------------------- RESULTADOS POR INSTANCIA (MELHOR) ------------------
+Instancia      |    BKS | Melhor Makespan |  Gap (%) | Tempo Melhor (s) |  Run | Makespan Medio | Tempo Medio (s)
+----------------------------------------------------------------------------------------------------------------
+la01           |    666 |             680 |    2.10% |         0.023000 |    1 |         680.00 |        0.025800
+la11           |   1222 |            1222 |    0.00% |         0.012000 |    2 |        1222.00 |        0.014000
+la21           |   1046 |            1055 |    0.86% |        79.085000 |    3 |        1059.40 |       75.328400
+la31           |   1784 |            1784 |    0.00% |         3.552000 |    1 |        1797.20 |        3.037600
+la35           |   1888 |            1888 |    0.00% |         8.826000 |    1 |        1894.80 |        8.638400
+================================================================================================================
